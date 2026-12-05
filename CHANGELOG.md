@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Expanded Curriculum Strands:** Added 7 topics across Learning, Practice, Quizzes, and Results: Factors & Multiples, Percentage & Ratio, Algebra, Time & Money, Area, Perimeter & Volume, Angles & Shapes, and Graphs & Average. Each topic includes guided visual methods, worked examples, answer-checked practice, quiz generation, and retry-similar support.
+- **Strand-Grouped Navigation:** Grouped the expanded topic menu into Number & Algebra, Measurement & Geometry, and Statistics so Learning, Practice, and Quizzes remain scannable.
+
 ### Changed
 - **Singapore MOE `P1`–`P6` Syllabus Alignment:** Replaced `Basics` / `Mid` / `P6` with 6 grade levels (`P1`–`P6`) in the top bar, Quiz Generator, and Results filter, with automatic `localStorage` migration for legacy saved levels (`basics` → `p2`, `mid` → `p4`).
 - **Grade-by-Grade Problem & Demo Progression:** Realigned all 7 categories (`Places`, `Rounding`, `Addition`, `Subtraction`, `Multiplication`, `Division`, `Decimals & Fractions`) to Singapore MOE grade boundaries, including P1–P4 like/related/unlike fraction `+`/`−` and P5 fraction `×` and `÷`.
