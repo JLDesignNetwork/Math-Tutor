@@ -6,7 +6,7 @@ An interactive, single-file visual math learning and practice web application.
 
 ## Features
 
-- **6 Core Categories:** Places, Addition, Subtraction, Multiplication, Division, and Decimals & Fractions
+- **7 Core Categories:** Places, Rounding, Addition, Subtraction, Multiplication, Division, and Decimals & Fractions
 - **3 Difficulty Levels:** `Basics`, `Mid`, and `P6`
 - **Learning Mode:** Step-by-step visual demonstrations using SVG diagrams (number lines, bar models, area grids, fraction strips, equal groups, and Japanese intersecting lines)
 - **Practice Mode:** Procedurally generated problems paired with a side-by-side worked Similar Example, hints, and flexible answer checking (integers, decimals, fractions, and currency)

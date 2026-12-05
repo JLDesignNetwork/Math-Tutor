@@ -942,6 +942,7 @@
             ========================================================= */
             const CATEGORIES = [
                 { id: "places", label: "Places", icon: "⊞" },
+                { id: "rounding", label: "Rounding", icon: "⌒" },
                 { id: "addition", label: "Addition", icon: "＋" },
                 { id: "subtraction", label: "Subtraction", icon: "－" },
                 { id: "multiplication", label: "Multiplication", icon: "×" },
@@ -966,8 +967,13 @@
                     { id: "expanded_cards", name: "Expanded Value Bars", icon: "▤", cue: "See what each digit is actually worth." },
                     { id: "shift_hops", name: "Place-Value Shift (×10 / ÷10)", icon: "⇄", cue: "Watch digits hop left or right across columns." },
                     { id: "decimal_anchor", name: "Decimal Point & Ones Anchor", icon: "◉", cue: "Anchor on the ones spot; tenths sit right after the dot." },
-                    { id: "number_zoom", name: "Number Line Zoom", icon: "⌖", cue: "Zoom into 10 equal tenths between two whole numbers." },
-                    { id: "rounding_line", name: "Rounding Nearest-Neighbor", icon: "⌒", cue: "Compare against the halfway landmark." }
+                    { id: "number_zoom", name: "Number Line Zoom", icon: "⌖", cue: "Zoom into 10 equal tenths between two whole numbers." }
+                ],
+                rounding: [
+                    { id: "nearest_neighbor", name: "Nearest-Neighbor Line", icon: "⌒", cue: "Compare against the halfway landmark between two neighbors." },
+                    { id: "halfway_rule", name: "Halfway Benchmark (5+)", icon: "⚖", cue: "5 or more rounds up; 4 or less stays at the lower neighbor." },
+                    { id: "place_target", name: "Target Place & Peek Right", icon: "⌖", cue: "Find the target place, peek one digit right, and zero the rest." },
+                    { id: "round_estimate", name: "Round to Estimate", icon: "≈", cue: "Round numbers to friendly landmarks for fast mental estimates." }
                 ],
                 addition: [
                     { id: "make_ten", name: "Make-a-Ten / Compensation", icon: "◎", cue: "Take a small piece to reach a friendly multiple of 10." },
@@ -1407,7 +1413,7 @@
                 const cat = category === "mixed" ? pick(CATEGORIES).id : category;
 
                 if (cat === "places") {
-                    const patterns = ["digit_value", "shift_10", "round_num"];
+                    const patterns = ["digit_value", "shift_10"];
                     const pat = forcedPattern || pick(patterns);
                     if (pat === "digit_value") {
                         if (level === "basics") {
@@ -1492,30 +1498,63 @@
                             };
                         }
                     }
-                    // rounding
+                    // Fallback inside places
+                    const [h, t, o] = pickDistinctDigits(3, 1, 9);
+                    const num = h * 100 + t * 10 + o;
+                    return {
+                        category: cat, level, pattern: "digit_value",
+                        methodName: "Expanded Value Bars",
+                        prompt: `In ${num}, what is the value of the digit ${t}?`,
+                        spoken: `In ${num}, what is the value of the digit ${t}?`,
+                        answer: t * 10,
+                        hint: `${t} is in the tens spot (${t} × 10).`,
+                        steps: [`${h} hundreds = ${h * 100}`, `${t} tens = ${t * 10}`, `${o} ones = ${o}`],
+                        visualSvg: svgBarModel(`${num} = ${h * 100} + ${t * 10} + ${o}`, `${h * 100}`, `${t * 10} + ${o}`, 0.55)
+                    };
+                }
+
+                if (cat === "rounding") {
+                    const patterns = ["nearest_neighbor", "halfway_rule"];
+                    const pat = forcedPattern || pick(patterns);
                     if (level === "basics") {
-                        const base = randInt(2, 8) * 10;
-                        const unit = pick([2, 3, 7, 8]);
+                        const base = randInt(2, 9) * 10;
+                        const unit = pat === "halfway_rule" ? pick([1, 4, 5, 6, 9]) : pick([2, 3, 7, 8]);
                         const n = base + unit;
                         const ans = unit >= 5 ? base + 10 : base;
                         return {
                             category: cat, level, pattern: pat,
-                            methodName: "Rounding Nearest-Neighbor",
+                            methodName: pat === "halfway_rule" ? "Halfway Benchmark (5+)" : "Nearest-Neighbor Line",
                             prompt: `Round ${n} to the nearest 10`,
                             spoken: `Round ${n} to the nearest 10`,
                             answer: ans,
-                            hint: `Halfway between ${base} and ${base + 10} is ${base + 5}.`,
+                            hint: `Halfway between ${base} and ${base + 10} is ${base + 5}. Ones digit ${unit} is ${unit >= 5 ? "5 or more (round up)" : "under 5 (stay at " + base + ")"}.`,
                             steps: [`Neighbors: ${base} and ${base + 10}`, `Halfway: ${base + 5}`, `Nearest 10: ${ans}`],
                             visualSvg: svgJumpLine(base, [{ delta: `+${unit}`, to: n }, { delta: `+${10 - unit}`, to: base + 10 }], base + 10)
                         };
                     } else if (level === "mid") {
+                        if (pat === "halfway_rule") {
+                            const base = randInt(1, 8) * 1000;
+                            const rem = pick([180, 420, 500, 640, 830]);
+                            const n = base + rem;
+                            const ans = rem >= 500 ? base + 1000 : base;
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Halfway Benchmark (5+)",
+                                prompt: `Round ${n.toLocaleString()} to the nearest 1,000`,
+                                spoken: `Round ${n} to the nearest 1,000`,
+                                answer: ans,
+                                hint: `Halfway between ${base.toLocaleString()} and ${(base + 1000).toLocaleString()} is ${(base + 500).toLocaleString()}.`,
+                                steps: [`Neighbors: ${base} and ${base + 1000}`, `Halfway: ${base + 500}`, `Nearest 1,000: ${ans}`],
+                                visualSvg: svgJumpLine(base, [{ delta: `+${rem}`, to: n }, { delta: `+${1000 - rem}`, to: base + 1000 }], base + 1000)
+                            };
+                        }
                         const base = randInt(2, 8) * 100;
-                        const rem = pick([24, 38, 62, 79]);
+                        const rem = pick([24, 38, 50, 62, 79]);
                         const n = base + rem;
                         const ans = rem >= 50 ? base + 100 : base;
                         return {
                             category: cat, level, pattern: pat,
-                            methodName: "Rounding Nearest-Neighbor",
+                            methodName: "Nearest-Neighbor Line",
                             prompt: `Round ${n} to the nearest 100`,
                             spoken: `Round ${n} to the nearest 100`,
                             answer: ans,
@@ -1524,13 +1563,32 @@
                             visualSvg: svgJumpLine(base, [{ delta: `+${rem}`, to: n }, { delta: `+${100 - rem}`, to: base + 100 }], base + 100)
                         };
                     } else {
+                        if (pat === "halfway_rule") {
+                            const w = randInt(2, 9);
+                            const t = randInt(1, 8);
+                            const h = pick([2, 4, 5, 7, 8]);
+                            const n = Number((w + t * 0.1 + h * 0.01).toFixed(2));
+                            const lo = Number((w + t * 0.1).toFixed(1));
+                            const hi = Number((lo + 0.1).toFixed(1));
+                            const ans = h >= 5 ? hi : lo;
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Target Place & Peek Right",
+                                prompt: `Round ${n} to the nearest tenth`,
+                                spoken: `Round ${n} to the nearest tenth`,
+                                answer: ans,
+                                hint: `Tenths digit is ${t}; peek right at hundredths (${h}). ${h >= 5 ? "5 or more rounds up" : "Under 5 stays at " + lo}.`,
+                                steps: [`Neighbors: ${lo} and ${hi}`, `Hundredths digit: ${h}`, `Nearest tenth: ${ans}`],
+                                visualSvg: svgJumpLine(lo, [{ delta: `+0.0${h}`, to: n }, { delta: `+0.0${10 - h}`, to: hi }], hi)
+                            };
+                        }
                         const w = randInt(3, 14);
-                        const t = pick([2, 3, 6, 8]);
+                        const t = pick([2, 3, 5, 6, 8]);
                         const n = Number(`${w}.${t}`);
                         const ans = t >= 5 ? w + 1 : w;
                         return {
                             category: cat, level, pattern: pat,
-                            methodName: "Rounding Nearest-Neighbor",
+                            methodName: "Nearest-Neighbor Line",
                             prompt: `Round ${n} to the nearest whole number`,
                             spoken: `Round ${n} to the nearest whole number`,
                             answer: ans,
@@ -1896,26 +1954,66 @@
                         const svg = svgBarModel(eq.split("=")[0].trim(), "Whole part (left)", "Decimal part (right)", 0.55);
                         return { equation: eq, steps, svgHtml: svg };
                     }
-                    if (methodId === "number_zoom") {
-                        const start = level === "basics" ? 2 : level === "mid" ? 2.4 : 0.7;
-                        const target = level === "basics" ? 2.7 : level === "mid" ? 2.46 : 0.78;
-                        const end = level === "basics" ? 3 : level === "mid" ? 2.5 : 0.8;
+                    // number_zoom
+                    const start = level === "basics" ? 2 : level === "mid" ? 2.4 : 0.7;
+                    const target = level === "basics" ? 2.7 : level === "mid" ? 2.46 : 0.78;
+                    const end = level === "basics" ? 3 : level === "mid" ? 2.5 : 0.8;
+                    return {
+                        equation: `${start} → ${target} → ${end}`,
+                        steps: [`Start at ${start}`, `Step forward to ${target}`, `Next landmark is ${end}`],
+                        svgHtml: svgJumpLine(start, [{ delta: `+${Number((target - start).toFixed(2))}`, to: target }, { delta: `+${Number((end - target).toFixed(2))}`, to: end }], end)
+                    };
+                }
+
+                if (cat === "rounding") {
+                    if (methodId === "nearest_neighbor") {
+                        const n = level === "basics" ? 68 : level === "mid" ? 648 : 4.73;
+                        const lo = level === "basics" ? 60 : level === "mid" ? 600 : 4.7;
+                        const hi = level === "basics" ? 70 : level === "mid" ? 700 : 4.8;
+                        const ans = level === "basics" ? 70 : level === "mid" ? 600 : 4.7;
                         return {
-                            equation: `${start} → ${target} → ${end}`,
-                            steps: [`Start at ${start}`, `Step forward to ${target}`, `Next landmark is ${end}`],
-                            svgHtml: svgJumpLine(start, [{ delta: `+${Number((target - start).toFixed(2))}`, to: target }, { delta: `+${Number((end - target).toFixed(2))}`, to: end }], end)
+                            equation: `Round ${n} → ${ans}`,
+                            steps: [`Low neighbor: ${lo}`, `High neighbor: ${hi}`, `Closer to ${ans}`],
+                            svgHtml: svgJumpLine(lo, [{ delta: `+${Number((n - lo).toFixed(2))}`, to: n }, { delta: `+${Number((hi - n).toFixed(2))}`, to: hi }], hi)
                         };
                     }
-                    // rounding_line
-                    const n = level === "basics" ? 68 : level === "mid" ? 648 : 4.73;
-                    const lo = level === "basics" ? 60 : level === "mid" ? 600 : 4.7;
-                    const hi = level === "basics" ? 70 : level === "mid" ? 700 : 4.8;
-                    const ans = level === "basics" ? 70 : level === "mid" ? 600 : 4.7;
-                    return {
-                        equation: `Round ${n} → ${ans}`,
-                        steps: [`Low landmark: ${lo}`, `High landmark: ${hi}`, `Closer to ${ans}`],
-                        svgHtml: svgJumpLine(lo, [{ delta: `+${Number((n - lo).toFixed(2))}`, to: n }, { delta: `+${Number((hi - n).toFixed(2))}`, to: hi }], hi)
-                    };
+                    if (methodId === "halfway_rule") {
+                        const n = level === "basics" ? 45 : level === "mid" ? 350 : 6.85;
+                        const lo = level === "basics" ? 40 : level === "mid" ? 300 : 6.8;
+                        const hi = level === "basics" ? 50 : level === "mid" ? 400 : 6.9;
+                        return {
+                            equation: `Round ${n} → ${hi} (Halfway rounds up)`,
+                            steps: [`${n} sits right on the halfway mark between ${lo} and ${hi}`, `Digit is 5 → round up`, `Result: ${hi}`],
+                            svgHtml: svgJumpLine(lo, [{ delta: `+${Number((n - lo).toFixed(2))}`, to: n }, { delta: `+${Number((hi - n).toFixed(2))}`, to: hi }], hi)
+                        };
+                    }
+                    if (methodId === "place_target") {
+                        const eq = level === "basics" ? "73 → 70 (nearest 10)" : level === "mid" ? "2,684 → 2,700 (nearest 100)" : "12.37 → 12.4 (nearest tenth)";
+                        const steps = level === "basics"
+                            ? ["Target tens digit: 7", "Peek right at ones: 3 (< 5)", "Keep 7, zero out ones → 70"]
+                            : level === "mid"
+                                ? ["Target hundreds digit: 6", "Peek right at tens: 8 (≥ 5)", "Round 6 up to 7 → 2,700"]
+                                : ["Target tenths digit: 3", "Peek right at hundredths: 7 (≥ 5)", "Round 3 up to 4 → 12.4"];
+                        const svg = level === "basics"
+                            ? svgBarModel("73 → 70", "Target: 7 tens", "Peek: 3 (< 5)", 0.7)
+                            : level === "mid"
+                                ? svgBarModel("2,684 → 2,700", "2,000 + 600 → 700", "Peek: 8 (≥ 5)", 0.72)
+                                : svgBarModel("12.37 → 12.4", "12 + 0.3 → 0.4", "Peek: 7 (≥ 5)", 0.68);
+                        return { equation: eq, steps, svgHtml: svg };
+                    }
+                    // round_estimate
+                    const eq = level === "basics" ? "29 + 42 ≈ 30 + 40 = 70" : level === "mid" ? "392 + 215 ≈ 400 + 200 = 600" : "4.9 × 6.1 ≈ 5 × 6 = 30";
+                    const steps = level === "basics"
+                        ? ["Round 29 → 30 and 42 → 40", "Add friendly tens: 30 + 40 = 70", "Exact sum is 71 (close!)"]
+                        : level === "mid"
+                            ? ["Round 392 → 400 and 215 → 200", "Add friendly hundreds: 400 + 200 = 600", "Exact sum is 607 (close!)"]
+                            : ["Round 4.9 → 5 and 6.1 → 6", "Multiply whole numbers: 5 × 6 = 30", "Exact product is 29.89 (close!)"];
+                    const svg = level === "basics"
+                        ? svgBarModel("Estimate ≈ 70", "29 → 30", "42 → 40", 0.43)
+                        : level === "mid"
+                            ? svgBarModel("Estimate ≈ 600", "392 → 400", "215 → 200", 0.67)
+                            : svgAreaModel(5, 0, 6, 0);
+                    return { equation: eq, steps, svgHtml: svg };
                 }
 
                 if (cat === "addition") {

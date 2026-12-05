@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Rounding Section:** Added `Rounding` as a dedicated category across **Learning**, **Practice**, **Quizzes**, and **Results**, with 4 level-differentiated visual methods (`Nearest-Neighbor Line`, `Halfway Benchmark (5+)`, `Target Place & Peek Right`, `Round to Estimate`) and problem generators for `Basics`, `Mid`, and `P6`.
 - `README.md` with project overview, features, and local usage instructions.
 - `CHANGELOG.md` to track notable changes.
 
