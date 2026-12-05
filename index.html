@@ -1296,27 +1296,92 @@
             }
 
             function svgIntersectingLines(a, b) {
-                const w = 300, h = 150;
-                let lines = "";
-                const stepA = 14, stepB = 14;
-                for (let i = 0; i < a; i++) {
-                    const off = i * stepA;
-                    lines += `<line x1="${50 + off}" y1="125" x2="${150 + off}" y2="25" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>`;
+                function lineIntersect(l1, l2) {
+                    const denom = (l1.x1 - l1.x2) * (l2.y1 - l2.y2) - (l1.y1 - l1.y2) * (l2.x1 - l2.x2);
+                    if (Math.abs(denom) < 1e-6) return null;
+                    const t = ((l1.x1 - l2.x1) * (l2.y1 - l2.y2) - (l1.y1 - l2.y1) * (l2.x1 - l2.x2)) / denom;
+                    return {
+                        x: l1.x1 + t * (l1.x2 - l1.x1),
+                        y: l1.y1 + t * (l1.y2 - l1.y1)
+                    };
                 }
-                for (let j = 0; j < b; j++) {
-                    const off = j * stepB;
-                    lines += `<line x1="${50 + off}" y1="25" x2="${150 + off}" y2="125" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`;
-                }
-                // Dots at intersections
-                let dots = "";
-                for (let i = 0; i < a; i++) {
-                    for (let j = 0; j < b; j++) {
-                        const cx = 100 + (i + j) * 7;
-                        const cy = 75 + (j - i) * 7;
-                        dots += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="var(--accent)" />`;
+
+                const isMulti = a >= 10 || b >= 10;
+                const w = isMulti ? 360 : 300;
+                const h = isMulti ? 175 : 150;
+                const span = isMulti ? 110 : 100;
+                const yTop = isMulti ? 24 : 25;
+                const yBot = yTop + span;
+                const step = isMulti ? 10 : 16;
+                const groupGap = 38;
+
+                function buildOffsets(n) {
+                    if (n < 10) {
+                        return Array.from({ length: n }, (_, i) => ({ off: i * step, place: 0 }));
                     }
+                    const tens = Math.floor(n / 10);
+                    const ones = n % 10;
+                    const offs = [];
+                    for (let i = 0; i < tens; i++) offs.push({ off: i * step, place: 1 });
+                    const onesStart = (tens - 1) * step + groupGap;
+                    for (let i = 0; i < ones; i++) offs.push({ off: onesStart + i * step, place: 0 });
+                    return offs;
                 }
-                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${lines}${dots}</svg>`;
+
+                const offsA = buildOffsets(a);
+                const offsB = buildOffsets(b);
+                const maxOff = Math.max(
+                    offsA.length ? offsA[offsA.length - 1].off : 0,
+                    offsB.length ? offsB[offsB.length - 1].off : 0
+                );
+                const xStart = (w - (span + maxOff)) / 2;
+
+                const blueLines = offsA.map(item => ({
+                    x1: xStart + item.off, y1: yBot,
+                    x2: xStart + span + item.off, y2: yTop,
+                    place: item.place
+                }));
+                const amberLines = offsB.map(item => ({
+                    x1: xStart + item.off, y1: yTop,
+                    x2: xStart + span + item.off, y2: yBot,
+                    place: item.place
+                }));
+
+                let lines = "";
+                blueLines.forEach(l => {
+                    lines += `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>`;
+                });
+                amberLines.forEach(l => {
+                    lines += `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`;
+                });
+
+                let dots = "";
+                const zoneStats = { 2: { count: 0, xs: [] }, 1: { count: 0, xs: [] }, 0: { count: 0, xs: [] } };
+                blueLines.forEach(bl => {
+                    amberLines.forEach(al => {
+                        const pt = lineIntersect(bl, al);
+                        if (pt) {
+                            const zone = bl.place + al.place;
+                            zoneStats[zone].count += 1;
+                            zoneStats[zone].xs.push(pt.x);
+                            dots += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.6" fill="var(--accent)" stroke="var(--surface)" stroke-width="1"/>`;
+                        }
+                    });
+                });
+
+                let labels = "";
+                if (isMulti) {
+                    const zoneNames = { 2: "Hundreds", 1: "Tens", 0: "Ones" };
+                    [2, 1, 0].forEach(z => {
+                        const xs = zoneStats[z].xs;
+                        if (xs.length) {
+                            const avgX = xs.reduce((s, v) => s + v, 0) / xs.length;
+                            labels += `<text x="${avgX.toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">${zoneNames[z]}: ${zoneStats[z].count}</text>`;
+                        }
+                    });
+                }
+
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${lines}${dots}${labels}</svg>`;
             }
 
             /* Problem Generator per Category + Level + Pattern */
@@ -1936,38 +2001,108 @@
 
                 if (cat === "multiplication") {
                     if (methodId === "area_model") {
+                        if (level === "basics") {
+                            return {
+                                equation: "14 × 6 = 84",
+                                steps: ["Split 14 = 10 + 4", "2 boxes: 10 × 6 = 60, 4 × 6 = 24", "60 + 24 = 84"],
+                                svgHtml: svgAreaModel(10, 4, 6, 0)
+                            };
+                        }
+                        if (level === "mid") {
+                            return {
+                                equation: "24 × 13 = 312",
+                                steps: ["Split 24 = 20 + 4 and 13 = 10 + 3", "4 boxes: 200, 60, 40, 12", "200 + 60 + 40 + 12 = 312"],
+                                svgHtml: svgAreaModel(20, 4, 10, 3)
+                            };
+                        }
                         return {
-                            equation: "24 × 13 = 312",
-                            steps: ["Split 24 = 20 + 4 and 13 = 10 + 3", "4 boxes: 200, 60, 40, 12", "200 + 60 + 40 + 12 = 312"],
-                            svgHtml: svgAreaModel(20, 4, 10, 3)
+                            equation: "3.4 × 12 = 40.8",
+                            steps: ["Split 3.4 = 3 + 0.4 and 12 = 10 + 2", "4 boxes: 30, 6, 4, 0.8", "30 + 6 + 4 + 0.8 = 40.8"],
+                            svgHtml: svgAreaModel(3, 0.4, 10, 2)
                         };
                     }
                     if (methodId === "double_halve") {
+                        if (level === "basics") {
+                            return {
+                                equation: "4 × 15 = 60",
+                                steps: ["Halve 4 → 2, Double 15 → 30", "2 × 30 = 60", "Same total, friendlier numbers"],
+                                svgHtml: svgBarModel("60", "4 × 15", "2 × 30 = 60", 0.5)
+                            };
+                        }
+                        if (level === "mid") {
+                            return {
+                                equation: "16 × 25 = 400",
+                                steps: ["Halve 16 → 8, Double 25 → 50", "Halve 8 → 4, Double 50 → 100", "4 × 100 = 400"],
+                                svgHtml: svgBarModel("400", "16 × 25 = 8 × 50", "4 × 100 = 400", 0.5)
+                            };
+                        }
                         return {
-                            equation: "16 × 25 = 400",
-                            steps: ["Halve 16 → 8, Double 25 → 50", "Halve 8 → 4, Double 50 → 100", "4 × 100 = 400"],
-                            svgHtml: svgBarModel("400", "16 × 25 = 8 × 50", "4 × 100 = 400", 0.5)
+                            equation: "2.5 × 16 = 40",
+                            steps: ["Double 2.5 → 5, Halve 16 → 8", "Double 5 → 10, Halve 8 → 4", "10 × 4 = 40"],
+                            svgHtml: svgBarModel("40", "2.5 × 16 = 5 × 8", "10 × 4 = 40", 0.5)
                         };
                     }
                     if (methodId === "anchor_facts") {
+                        if (level === "basics") {
+                            return {
+                                equation: "7 × 8 = 56",
+                                steps: ["Anchor: 5 × 8 = 40", "Extra: 2 × 8 = 16", "40 + 16 = 56"],
+                                svgHtml: svgAreaModel(5, 2, 8, 0)
+                            };
+                        }
+                        if (level === "mid") {
+                            return {
+                                equation: "19 × 6 = 114",
+                                steps: ["Anchor: 20 × 6 = 120", "Subtract 1 × 6 = 6", "120 − 6 = 114"],
+                                svgHtml: svgBarModel("120 (20 × 6)", "19 × 6 = 114", "1 × 6 = 6", 0.85)
+                            };
+                        }
                         return {
-                            equation: "7 × 8 = 56",
-                            steps: ["Anchor: 5 × 8 = 40", "Extra: 2 × 8 = 16", "40 + 16 = 56"],
-                            svgHtml: svgAreaModel(5, 2, 8, 0)
+                            equation: "99 × 14 = 1,386",
+                            steps: ["Anchor: 100 × 14 = 1,400", "Subtract 1 × 14 = 14", "1,400 − 14 = 1,386"],
+                            svgHtml: svgBarModel("1,400 (100 × 14)", "99 × 14 = 1,386", "1 × 14 = 14", 0.88)
                         };
                     }
                     if (methodId === "intersecting_lines") {
+                        if (level === "basics") {
+                            return {
+                                equation: "3 × 4 = 12",
+                                steps: ["Draw 3 slanted lines going up-right", "Draw 4 slanted lines crossing down-right", "Count 12 intersection dots"],
+                                svgHtml: svgIntersectingLines(3, 4)
+                            };
+                        }
+                        if (level === "mid") {
+                            return {
+                                equation: "12 × 13 = 156",
+                                steps: ["Draw 1 ten + 2 ones (up-right) and 1 ten + 3 ones (down-right)", "Count zones left-to-right: 1 hundred, 5 tens, 6 ones", "Combine: 156"],
+                                svgHtml: svgIntersectingLines(12, 13)
+                            };
+                        }
                         return {
-                            equation: "3 × 4 = 12",
-                            steps: ["Draw 3 slanted lines going up-right", "Draw 4 slanted lines crossing down-right", "Count 12 intersection dots"],
-                            svgHtml: svgIntersectingLines(3, 4)
+                            equation: "23 × 14 = 322",
+                            steps: ["Count zones: 2 hundreds, 11 tens, 12 ones", "Carry 1 from 12 ones → 2 ones, 12 tens", "Carry 1 from 12 tens → 2 tens, 3 hundreds = 322"],
+                            svgHtml: svgIntersectingLines(23, 14)
                         };
                     }
                     // equal_arrays
+                    if (level === "basics") {
+                        return {
+                            equation: "4 × 6 = 24",
+                            steps: ["4 equal groups of 6", "6 + 6 = 12", "12 + 12 = 24"],
+                            svgHtml: svgEqualBoxes(4, "6", "4 × 6 = 24")
+                        };
+                    }
+                    if (level === "mid") {
+                        return {
+                            equation: "5 × 18 = 90",
+                            steps: ["5 equal groups of 18", "5 × 10 = 50 and 5 × 8 = 40", "50 + 40 = 90"],
+                            svgHtml: svgEqualBoxes(5, "18", "5 × 18 = 90")
+                        };
+                    }
                     return {
-                        equation: "4 × 6 = 24",
-                        steps: ["4 equal groups of 6", "6 + 6 = 12", "12 + 12 = 24"],
-                        svgHtml: svgEqualBoxes(4, "6", "4 × 6 = 24")
+                        equation: "6 × 2.5 = 15",
+                        steps: ["6 equal groups of 2.5", "Pair groups: 2.5 + 2.5 = 5", "3 pairs of 5 = 15"],
+                        svgHtml: svgEqualBoxes(6, "2.5", "6 × 2.5 = 15")
                     };
                 }
 
