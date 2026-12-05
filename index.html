@@ -219,6 +219,15 @@
             font-weight: 600;
         }
 
+        .nav-strand-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+            padding: 8px 10px 3px;
+        }
+
         .sidebar-footer {
             margin-top: auto;
             padding-top: 14px;
@@ -944,13 +953,20 @@
                1. CONSTANTS, CATEGORIES & LEARNING METHODS
             ========================================================= */
             const CATEGORIES = [
-                { id: "places", label: "Places", icon: "⊞" },
-                { id: "rounding", label: "Rounding", icon: "⌒" },
-                { id: "addition", label: "Addition", icon: "＋" },
-                { id: "subtraction", label: "Subtraction", icon: "－" },
-                { id: "multiplication", label: "Multiplication", icon: "×" },
-                { id: "division", label: "Division", icon: "÷" },
-                { id: "decimals_fractions", label: "Decimals & Fractions", icon: "½" }
+                { id: "places", label: "Places", icon: "⊞", strand: "Number & Algebra" },
+                { id: "rounding", label: "Rounding", icon: "⌒", strand: "Number & Algebra" },
+                { id: "addition", label: "Addition", icon: "＋", strand: "Number & Algebra" },
+                { id: "subtraction", label: "Subtraction", icon: "－", strand: "Number & Algebra" },
+                { id: "multiplication", label: "Multiplication", icon: "×", strand: "Number & Algebra" },
+                { id: "division", label: "Division", icon: "÷", strand: "Number & Algebra" },
+                { id: "decimals_fractions", label: "Decimals & Fractions", icon: "½", strand: "Number & Algebra" },
+                { id: "factors_multiples", label: "Factors & Multiples", icon: "⑂", strand: "Number & Algebra" },
+                { id: "percent_ratio", label: "Percentage & Ratio", icon: "%", strand: "Number & Algebra" },
+                { id: "algebra", label: "Algebra", icon: "𝑥", strand: "Number & Algebra" },
+                { id: "time_money", label: "Time & Money", icon: "◷", strand: "Measurement & Geometry" },
+                { id: "area_volume", label: "Area, Perimeter & Volume", icon: "▭", strand: "Measurement & Geometry" },
+                { id: "geometry_angles", label: "Angles & Shapes", icon: "∠", strand: "Measurement & Geometry" },
+                { id: "data_average", label: "Graphs & Average", icon: "◔", strand: "Statistics" }
             ];
 
             const QUIZ_TYPES = [
@@ -1018,6 +1034,42 @@
                     { id: "money_anchor", name: "Money & Meter Anchor", icon: "$", cue: "Link quarters and tenths to $0.25, $0.50, and meters." },
                     { id: "p6_bar_share", name: "P6 Bar: Fraction, Ratio & %", icon: "▥", cue: "See shaded vs. unshaded parts as fraction, ratio, and percent." },
                     { id: "fraction_of_set", name: "Fraction of a Set", icon: "⠿", cue: "Split the total into equal boxes, then count the chosen boxes." }
+                ],
+                factors_multiples: [
+                    { id: "factor_pairs", name: "Factor Pairs (Rainbow)", icon: "⌒", cue: "Pair numbers from the outside in that multiply to the target." },
+                    { id: "common_multiples", name: "Skip-Count Multiples", icon: "↷", cue: "Skip-count by each number until you land on a shared match." },
+                    { id: "prime_check", name: "Prime vs. Composite", icon: "◈", cue: "A prime number has exactly two factors: 1 and itself." }
+                ],
+                percent_ratio: [
+                    { id: "pct_bar", name: "100% Bar Model", icon: "▰", cue: "Whole bar = 100%; find 10% or 1% first, then scale." },
+                    { id: "pct_change", name: "Discount, GST & Change", icon: "$", cue: "Add for GST/increase, subtract for discount/decrease." },
+                    { id: "ratio_share", name: "Ratio Parts Bar", icon: "▥", cue: "Compare parts directly; 1 unit unlocks every quantity." }
+                ],
+                algebra: [
+                    { id: "expr_balance", name: "Unknown Box Expressions", icon: "☐", cue: "Use a letter like x to stand for an unknown number." },
+                    { id: "eval_sub", name: "Substitute & Evaluate", icon: "⇄", cue: "Replace the letter with its given value, then calculate." },
+                    { id: "solve_eq", name: "Balance Scale Equations", icon: "⚖", cue: "Keep both sides equal by doing the same operation to each side." }
+                ],
+                time_money: [
+                    { id: "clock_read", name: "Clock & 24-Hour Time", icon: "◷", cue: "Short hand = hours; long hand = minutes (×5 per tick)." },
+                    { id: "elapsed_time", name: "Timeline Duration", icon: "→", cue: "Hop to the next whole hour first, then add remaining minutes." },
+                    { id: "money_notes", name: "Dollars & Cents", icon: "$", cue: "Count dollars first, then group cents into $1.00 bundles." }
+                ],
+                area_volume: [
+                    { id: "rect_area_perim", name: "Area & Perimeter Grid", icon: "⊞", cue: "Perimeter walks around the edge; area counts squares inside." },
+                    { id: "triangle_area", name: "Triangle (½ × Base × Height)", icon: "△", cue: "A triangle is half of a rectangle with the same base and height." },
+                    { id: "volume_cube", name: "Cuboid Volume (L × W × H)", icon: "🧊", cue: "Count cubes in one layer (L × W), then multiply by layers (H)." },
+                    { id: "circle_measure", name: "Circles (π × d & π × r²)", icon: "◯", cue: "Use radius r and diameter d = 2r for circumference and area." }
+                ],
+                geometry_angles: [
+                    { id: "angle_types", name: "Angle Benchmarks (90°/180°)", icon: "∠", cue: "Right angle = 90°, straight line = 180°, full turn = 360°." },
+                    { id: "line_point_angles", name: "Angles on Line & Point", icon: "⌖", cue: "Adjacent angles on a straight line always sum to 180°." },
+                    { id: "triangle_quad_angles", name: "Triangle & Quad Angles", icon: "△", cue: "Angles inside any triangle sum to 180°; quadrilaterals sum to 360°." }
+                ],
+                data_average: [
+                    { id: "bar_chart_read", name: "Bar & Picture Graphs", icon: "▥", cue: "Check the scale on the axis before reading each bar." },
+                    { id: "pie_chart_read", name: "Pie Chart Fractions & %", icon: "◔", cue: "A full pie is 1 whole (100% or total items); read each slice." },
+                    { id: "average_balance", name: "Average (Leveling Out)", icon: "⚖", cue: "Average = Total ÷ Count — like leveling towers to equal height." }
                 ]
             };
 
@@ -1431,9 +1483,153 @@
                 return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${dividers}${lines}${dots}${labels}</svg>`;
             }
 
+            function svgClockFace(hour, minute, label) {
+                const w = 220, h = 165, cx = 110, cy = 72, r = 56;
+                const minAng = (minute * 6 - 90) * Math.PI / 180;
+                const hrAng = (((hour % 12) + minute / 60) * 30 - 90) * Math.PI / 180;
+                let ticks = "";
+                for (let i = 1; i <= 12; i++) {
+                    const ang = (i * 30 - 90) * Math.PI / 180;
+                    const tx = cx + Math.cos(ang) * (r - 12);
+                    const ty = cy + Math.sin(ang) * (r - 12) + 4;
+                    ticks += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">${i}</text>`;
+                }
+                const hx = cx + Math.cos(hrAng) * 30, hy = cy + Math.sin(hrAng) * 30;
+                const mx = cx + Math.cos(minAng) * 44, my = cy + Math.sin(minAng) * 44;
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2.2"/>
+      ${ticks}
+      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="var(--text)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--accent)"/>
+      <text x="${cx}" y="${h - 12}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">${label}</text>
+    </svg>`;
+            }
+
+            function svgShapeDiagram(kind, dim1Label, dim2Label, footerLabel) {
+                const w = 360, h = 155;
+                let shape = "";
+                if (kind === "triangle") {
+                    shape = `
+        <polygon points="80,115 260,115 150,32" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+        <line x1="150" y1="32" x2="150" y2="115" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <text x="170" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${dim1Label}</text>
+        <text x="160" y="78" font-size="12" font-weight="700" fill="var(--accent)">${dim2Label}</text>`;
+                } else if (kind === "circle") {
+                    shape = `
+        <circle cx="180" cy="70" r="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="180" y1="70" x2="226" y2="70" stroke="var(--text)" stroke-width="2"/>
+        <circle cx="180" cy="70" r="3" fill="var(--text)"/>
+        <text x="203" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">${dim1Label}</text>
+        <text x="180" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">${dim2Label}</text>`;
+                } else {
+                    shape = `
+        <rect x="95" y="28" width="170" height="78" rx="4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+        <text x="180" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${dim1Label}</text>
+        <text x="275" y="71" font-size="12" font-weight="700" fill="var(--accent)">${dim2Label}</text>`;
+                }
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      ${shape}
+      <text x="${w / 2}" y="${h - 6}" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text-muted)">${footerLabel}</text>
+    </svg>`;
+            }
+
+            function svgAngleDiagram(deg1, deg2, mode, label) {
+                const w = 340, h = 145, cx = 170, cy = 105;
+                if (mode === "straight") {
+                    const rad = (180 - deg1) * Math.PI / 180;
+                    const rx = cx + Math.cos(rad) * 78, ry = cy - Math.sin(rad) * 78;
+                    return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+        <line x1="55" y1="${cy}" x2="285" y2="${cy}" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="${cx}" y1="${cy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="${cx - 42}" y="${cy - 18}" font-size="12.5" font-weight="700" fill="var(--blue)">${deg1}°</text>
+        <text x="${cx + 34}" y="${cy - 18}" font-size="12.5" font-weight="700" fill="var(--amber)">${deg2}°</text>
+        <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text-muted)">${label}</text>
+      </svg>`;
+                }
+                const rad = deg1 * Math.PI / 180;
+                const rx = cx - 30 + Math.cos(rad) * 75, ry = cy - Math.sin(rad) * 75;
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <line x1="${cx - 30}" y1="${cy}" x2="${cx + 75}" y2="${cy}" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="${cx - 30}" y1="${cy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="${cx + 12}" y="${cy - 18}" font-size="13" font-weight="700" fill="var(--accent)">${deg1}°</text>
+      <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text-muted)">${label}</text>
+    </svg>`;
+            }
+
+            function svgBarChart(items, title) {
+                const w = 420, h = 155, padL = 36, baseY = 118, chartH = 82;
+                const maxVal = Math.max(1, ...items.map(it => it.val));
+                const colW = Math.floor((w - padL - 24) / items.length);
+                let bars = "";
+                items.forEach((it, idx) => {
+                    const bw = Math.min(48, colW - 14);
+                    const bh = Math.max(8, Math.round((it.val / maxVal) * chartH));
+                    const x = padL + idx * colW + (colW - bw) / 2;
+                    const y = baseY - bh;
+                    bars += `
+        <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="var(--accent)" opacity="0.88"/>
+        <text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">${it.val}</text>
+        <text x="${x + bw / 2}" y="${baseY + 15}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-muted)">${it.label}</text>`;
+                });
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <text x="${w / 2}" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-muted)">${title}</text>
+      <line x1="${padL}" y1="${baseY}" x2="${w - 16}" y2="${baseY}" stroke="var(--border-strong)" stroke-width="1.5"/>
+      ${bars}
+    </svg>`;
+            }
+
+            const EXTENDED_CATEGORIES = ["factors_multiples", "percent_ratio", "algebra", "time_money", "area_volume", "geometry_angles", "data_average"];
+
+            function generateExtendedProblem(cat, level, forcedPattern = null) {
+                const bank = {
+                    factors_multiples: [
+                        { pattern: "factor_pairs", prompt: "List the factor pairs of 24", answer: "1,24;2,12;3,8;4,6", hint: "Start with 1 × 24 and work inward.", steps: ["1 × 24, 2 × 12, 3 × 8, 4 × 6", "No new pairs after √24", "These are all factor pairs"], svg: svgBarModel("24", "1 × 24", "2 × 12 • 3 × 8 • 4 × 6", .5) },
+                        { pattern: "common_multiples", prompt: "What is the smallest common multiple of 4 and 6?", answer: 12, hint: "Skip-count: 4, 8, 12 … and 6, 12 …", steps: ["Multiples of 4: 4, 8, 12", "Multiples of 6: 6, 12", "First shared multiple = 12"], svg: svgJumpLine(0, [{ delta: "+4", to: 4 }, { delta: "+4", to: 8 }, { delta: "+4", to: 12 }], 12) },
+                        { pattern: "prime_check", prompt: "Is 29 prime or composite?", answer: "prime", hint: "Test divisibility by 2, 3, and 5.", steps: ["29 is not divisible by 2, 3, or 5", "Its only factors are 1 and 29", "29 is prime"], svg: svgEqualBoxes(2, "1 × 29", "Exactly two factors") }
+                    ],
+                    percent_ratio: [
+                        { pattern: "pct_bar", prompt: "Find 25% of 80", answer: 20, hint: "25% is one quarter.", steps: ["25% = 1/4", "80 ÷ 4 = 20", "25% of 80 = 20"], svg: svgBarModel("100% = 80", "25% = 20", "75% = 60", .25) },
+                        { pattern: "pct_change", prompt: "A $50 shirt has a 20% discount. What is the sale price?", answer: 40, hint: "Find the discount first, then subtract it.", steps: ["20% of $50 = $10", "$50 − $10 = $40", "Sale price = $40"], svg: svgBarModel("Original: $50", "Discount: $10", "Sale price: $40", .2) },
+                        { pattern: "ratio_share", prompt: "Share 24 in the ratio 1 : 3. What is the larger share?", answer: 18, hint: "There are 1 + 3 = 4 equal parts.", steps: ["24 ÷ 4 = 6 per part", "Larger share = 3 × 6", "Larger share = 18"], svg: svgBarModel("4 parts = 24", "1 part = 6", "3 parts = 18", .25) }
+                    ],
+                    algebra: [
+                        { pattern: "expr_balance", prompt: "x + 7 = 19. Find x.", answer: 12, hint: "Undo +7 by subtracting 7 from both sides.", steps: ["x + 7 − 7 = 19 − 7", "x = 12", "Check: 12 + 7 = 19"], svg: svgBarModel("x + 7", "= 19", "x = 12", .63) },
+                        { pattern: "eval_sub", prompt: "When a = 4, find 3a + 2", answer: 14, hint: "Substitute 4 wherever you see a.", steps: ["3a + 2 = 3 × 4 + 2", "= 12 + 2", "= 14"], svg: svgEqualBoxes(3, "4", "3 groups of 4, then +2") },
+                        { pattern: "solve_eq", prompt: "5x = 35. Find x.", answer: 7, hint: "Divide both sides by 5.", steps: ["5x ÷ 5 = 35 ÷ 5", "x = 7", "Check: 5 × 7 = 35"], svg: svgEqualBoxes(5, "7", "5 equal groups = 35") }
+                    ],
+                    time_money: [
+                        { pattern: "clock_read", prompt: "What time is shown: 3:30?", answer: "3:30", hint: "The minute hand at 6 means 30 minutes.", steps: ["Minute hand: 6 = 30 minutes", "Hour hand is halfway past 3", "Time = 3:30"], svg: svgClockFace(3, 30, "3:30") },
+                        { pattern: "elapsed_time", prompt: "A film starts at 2:35 pm and lasts 1 hour 25 minutes. When does it end?", answer: "4:00 pm", hint: "Add one hour, then 25 minutes.", steps: ["2:35 pm + 1 hour = 3:35 pm", "+ 25 minutes = 4:00 pm", "End time: 4:00 pm"], svg: svgClockFace(4, 0, "Ends at 4:00") },
+                        { pattern: "money_notes", prompt: "You pay $20 for an item costing $13.75. What change do you get?", answer: "6.25", hint: "Subtract the cost from the amount paid.", steps: ["$20.00 − $13.75", "= $6.25", "Change = $6.25"], svg: svgBarModel("Paid: $20.00", "Cost: $13.75", "Change: $6.25", .69) }
+                    ],
+                    area_volume: [
+                        { pattern: "rect_area_perim", prompt: "A rectangle is 8 cm by 5 cm. What is its area?", answer: 40, hint: "Area = length × width.", steps: ["Area = 8 × 5", "= 40", "Area = 40 cm²"], svg: svgShapeDiagram("rect", "8 cm", "5 cm", "Area = 40 cm²") },
+                        { pattern: "triangle_area", prompt: "A triangle has base 10 cm and height 6 cm. What is its area?", answer: 30, hint: "Triangle area is half of base × height.", steps: ["10 × 6 = 60", "60 ÷ 2 = 30", "Area = 30 cm²"], svg: svgShapeDiagram("triangle", "base 10 cm", "height 6 cm", "Area = 30 cm²") },
+                        { pattern: "volume_cube", prompt: "Find the volume of a cuboid: 4 cm × 3 cm × 2 cm", answer: 24, hint: "Volume = length × width × height.", steps: ["4 × 3 = 12 cubes per layer", "12 × 2 layers", "Volume = 24 cm³"], svg: svgEqualBoxes(4, "3 × 2", "4 × 3 × 2 = 24 cm³") },
+                        { pattern: "circle_measure", prompt: "A circle has radius 4 cm. What is its diameter?", answer: 8, hint: "The diameter is twice the radius.", steps: ["Diameter = 2 × radius", "2 × 4 = 8", "Diameter = 8 cm"], svg: svgShapeDiagram("circle", "r = 4 cm", "d = 8 cm") }
+                    ],
+                    geometry_angles: [
+                        { pattern: "angle_types", prompt: "What type of angle is 120°?", answer: "obtuse", hint: "It is greater than 90° but less than 180°.", steps: ["Right angle = 90°", "120° is greater than 90°", "It is an obtuse angle"], svg: svgAngleDiagram(120, 0, "angle", "120°") },
+                        { pattern: "line_point_angles", prompt: "Angles on a straight line are 65° and x°. Find x.", answer: 115, hint: "Angles on a straight line total 180°.", steps: ["65° + x = 180°", "x = 180° − 65°", "x = 115°"], svg: svgAngleDiagram(65, 115, "straight", "65° + 115° = 180°") },
+                        { pattern: "triangle_quad_angles", prompt: "A triangle has angles 50°, 60°, and x°. Find x.", answer: 70, hint: "Angles in a triangle total 180°.", steps: ["50° + 60° = 110°", "180° − 110° = 70°", "x = 70°"], svg: svgShapeDiagram("triangle", "50° + 60° + 70°", "x = 70°", "Triangle total = 180°") }
+                    ],
+                    data_average: [
+                        { pattern: "bar_chart_read", prompt: "The chart shows 7 red, 10 blue, and 5 green counters. Which colour has the most?", answer: "blue", hint: "Compare the heights of the bars.", steps: ["Red = 7, blue = 10, green = 5", "10 is the greatest value", "Blue has the most"], svg: svgBarChart([{ label: "Red", val: 7 }, { label: "Blue", val: 10 }, { label: "Green", val: 5 }], "Counters") },
+                        { pattern: "pie_chart_read", prompt: "A quarter of a class chose music. What percentage is that?", answer: 25, hint: "One quarter means 1 out of 4 equal parts.", steps: ["1/4 = 25/100", "25/100 = 25%", "Answer: 25%"], svg: svgFractionBar(4, 1, "1/4 = 25%") },
+                        { pattern: "average_balance", prompt: "Find the average of 6, 8, and 10", answer: 8, hint: "Add the values, then divide by how many values.", steps: ["6 + 8 + 10 = 24", "24 ÷ 3 = 8", "Average = 8"], svg: svgBarChart([{ label: "A", val: 6 }, { label: "B", val: 8 }, { label: "C", val: 10 }], "Average = 8") }
+                    ]
+                };
+                const options = bank[cat];
+                const item = forcedPattern ? options.find(x => x.pattern === forcedPattern) || options[0] : pick(options);
+                return { category: cat, level, pattern: item.pattern, methodName: item.pattern, prompt: item.prompt, spoken: item.prompt, answer: item.answer, hint: item.hint, steps: item.steps, visualSvg: item.svg };
+            }
+
             /* Problem Generator per Category + Level + Pattern */
             function generateProblem(category, level, forcedPattern = null) {
                 const cat = category === "mixed" ? pick(CATEGORIES).id : category;
+
+                if (EXTENDED_CATEGORIES.includes(cat)) return generateExtendedProblem(cat, level, forcedPattern);
 
                 if (cat === "places") {
                     const patterns = ["digit_value", "shift_10"];
@@ -2087,6 +2283,14 @@
                 const isLower = level === "p1" || level === "p2";
                 const isMid = level === "p3" || level === "p4";
                 // Returns { title, equation, steps: [], svgHtml, interactiveHtml }
+                if (EXTENDED_CATEGORIES.includes(cat)) {
+                    const demo = generateExtendedProblem(cat, level, methodId);
+                    return {
+                        equation: demo.prompt.replace(/\?$/, ""),
+                        steps: demo.steps,
+                        svgHtml: demo.visualSvg
+                    };
+                }
                 if (cat === "places") {
                     if (methodId === "bundle_trade") {
                         const cols = state.learnCustom.pvCols;
@@ -2580,6 +2784,11 @@
           </div>
         `;
                     }
+                    const groupedChildren = sec.children.reduce((groups, child) => {
+                        const name = child.strand || "More";
+                        (groups[name] ||= []).push(child);
+                        return groups;
+                    }, {});
                     return `
         <div class="nav-group ${isOpen ? "open" : ""}">
           <button class="nav-section-btn ${isSectionActive ? "active" : ""}" data-nav-toggle="${sec.id}" type="button">
@@ -2587,14 +2796,16 @@
             <span class="nav-chevron">▶</span>
           </button>
           <div class="nav-sublist">
-            ${sec.children.map(ch => {
+            ${Object.entries(groupedChildren).map(([strand, children]) => `
+              <div class="nav-strand-label">${strand}</div>
+              ${children.map(ch => {
                         const active = isSectionActive && state.subTopic === ch.id;
                         return `
                 <button class="nav-sub-btn ${active ? "active" : ""}" data-nav-sec="${sec.id}" data-nav-sub="${ch.id}" type="button">
                   <span>${ch.icon}</span><span>${ch.label}</span>
                 </button>
               `;
-                    }).join("")}
+                    }).join("")}`).join("")}
           </div>
         </div>
       `;
