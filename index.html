@@ -1307,13 +1307,14 @@
                 }
 
                 const isMulti = a >= 10 || b >= 10;
-                const w = isMulti ? 360 : 300;
-                const h = isMulti ? 175 : 150;
-                const span = isMulti ? 110 : 100;
+                const w = isMulti ? 560 : 300;
+                const h = isMulti ? 204 : 150;
+                const dxSpan = isMulti ? 150 : 100;
+                const dySpan = isMulti ? 105 : 100;
                 const yTop = isMulti ? 24 : 25;
-                const yBot = yTop + span;
-                const step = isMulti ? 10 : 16;
-                const groupGap = 38;
+                const yBot = yTop + dySpan;
+                const step = isMulti ? 11 : 16;
+                const groupGap = 165;
 
                 function buildOffsets(n) {
                     if (n < 10) {
@@ -1334,16 +1335,16 @@
                     offsA.length ? offsA[offsA.length - 1].off : 0,
                     offsB.length ? offsB[offsB.length - 1].off : 0
                 );
-                const xStart = (w - (span + maxOff)) / 2;
+                const xStart = (w - (dxSpan + maxOff)) / 2;
 
                 const blueLines = offsA.map(item => ({
                     x1: xStart + item.off, y1: yBot,
-                    x2: xStart + span + item.off, y2: yTop,
+                    x2: xStart + dxSpan + item.off, y2: yTop,
                     place: item.place
                 }));
                 const amberLines = offsB.map(item => ({
                     x1: xStart + item.off, y1: yTop,
-                    x2: xStart + span + item.off, y2: yBot,
+                    x2: xStart + dxSpan + item.off, y2: yBot,
                     place: item.place
                 }));
 
@@ -1369,19 +1370,36 @@
                     });
                 });
 
+                let dividers = "";
                 let labels = "";
                 if (isMulti) {
+                    const div1X = zoneStats[2].xs.length && zoneStats[1].xs.length
+                        ? (Math.max(...zoneStats[2].xs) + Math.min(...zoneStats[1].xs)) / 2
+                        : null;
+                    const div2X = zoneStats[1].xs.length && zoneStats[0].xs.length
+                        ? (Math.max(...zoneStats[1].xs) + Math.min(...zoneStats[0].xs)) / 2
+                        : null;
+
+                    [div1X, div2X].forEach(dx => {
+                        if (dx !== null) {
+                            dividers += `<line x1="${dx.toFixed(1)}" y1="12" x2="${dx.toFixed(1)}" y2="${h - 10}" stroke="var(--text)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.55"/>`;
+                        }
+                    });
+
                     const zoneNames = { 2: "Hundreds", 1: "Tens", 0: "Ones" };
                     [2, 1, 0].forEach(z => {
                         const xs = zoneStats[z].xs;
                         if (xs.length) {
-                            const avgX = xs.reduce((s, v) => s + v, 0) / xs.length;
-                            labels += `<text x="${avgX.toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">${zoneNames[z]}: ${zoneStats[z].count}</text>`;
+                            const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
+                            labels += `
+                                <text x="${centerX.toFixed(1)}" y="${h - 32}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">${zoneNames[z]}</text>
+                                <text x="${centerX.toFixed(1)}" y="${h - 15}" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">${zoneStats[z].count}</text>
+                            `;
                         }
                     });
                 }
 
-                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${lines}${dots}${labels}</svg>`;
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${dividers}${lines}${dots}${labels}</svg>`;
             }
 
             /* Problem Generator per Category + Level + Pattern */
