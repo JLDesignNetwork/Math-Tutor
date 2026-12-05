@@ -1,0 +1,3216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <script type='text/javascript' nonce='+YUVgp70H7KvfKJqqPyp0A=='
+        src='https://contribution.usercontent.google.com/8xJNzvVFq9YjhQ_0mt0m9Ui_C6VUJZpggIloZw_2XG6NOw2X1c3g1cH_Pzfj5Sadzfk8cN8IRi4POvCdrGz89i5fDE05NCOqmMlYlB02uvHRq25tKjmdR3DYp2vL1_1-EwkadHli4dxf50C0Yx9i0fE-KYDTQyO8TEknRXm-1lLXX8--P7Lg_d51Nhib3Q6DNM08kN_KiuPxe8h3mQ-Yx9Nlj5zIu8f_2wcysnScsctr4hRseNE_NbSKnKw3BoNnAJGpKqNJ42vS9-BatRzXgOKuCR-Cx9Rytw1YFy40AawjwvGrGpP3QmNJcbu2Sv-duQzQjjtE8fFD1uwLvNy5bNnnbI-tcYhbEKhD2c66Gyv09lzdi45Z91f34iKdIpqwqYmDAUJGc8KmgodSebL34ESox3vqWogDGIaRKd9wU7hL2588fDNPUTjIUNckZo8LzHO7In2D2NENCdea27qRpYz6leZF9lxhyhCEpoFYa4CHyCgBfdwWKJ8FLpv0rdehPawNFJCSySgL-0M9BJ9xnNzBQR1dCxOPIQDg_p1Cc2TdDcdwYKWBz0vmohiZ4JGtM0PSBNwhXr1tNAh5IywK5QkUBTJaMyEqPj2XgsrAHXn8ObxVR7T1aRZW91TPXZsE3mjYF_44BBUfePIzqP34vlcCEovF2NVgGuffWRZJtDJgufGn2pEDAzFix4UXwLBtVHybaNxZVRRKRUul6g'></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math Studio — Visual Learning &amp; Practice</title>
+    <style>
+        :root {
+            --bg: #F6F5F2;
+            --surface: #FFFFFF;
+            --surface-alt: #EFECE6;
+            --surface-subtle: #F9F8F6;
+            --border: #E2DFD7;
+            --border-strong: #CFCBC0;
+            --text: #1E293B;
+            --text-muted: #5B6777;
+            --text-soft: #7E8A9A;
+            --accent: #2A7B76;
+            --accent-hover: #21635F;
+            --accent-soft: rgba(42, 123, 118, 0.11);
+            --accent-contrast: #FFFFFF;
+            --blue: #4A7C9B;
+            --blue-soft: rgba(74, 124, 155, 0.13);
+            --amber: #C48232;
+            --amber-soft: rgba(196, 130, 50, 0.14);
+            --success: #2E7D5B;
+            --success-soft: rgba(46, 125, 91, 0.13);
+            --warn: #B7791F;
+            --warn-soft: rgba(183, 121, 31, 0.14);
+            --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --sidebar-w: 236px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #12161D;
+            --surface: #1A202A;
+            --surface-alt: #222936;
+            --surface-subtle: #161B24;
+            --border: #2A3241;
+            --border-strong: #394458;
+            --text: #E2E8F0;
+            --text-muted: #9AA6B8;
+            --text-soft: #6E7B8F;
+            --accent: #52B2AC;
+            --accent-hover: #67C5BF;
+            --accent-soft: rgba(82, 178, 172, 0.14);
+            --accent-contrast: #0D1418;
+            --blue: #6BA3C4;
+            --blue-soft: rgba(107, 163, 196, 0.16);
+            --amber: #E0A458;
+            --amber-soft: rgba(224, 164, 88, 0.16);
+            --success: #56B88C;
+            --success-soft: rgba(86, 184, 140, 0.16);
+            --warn: #E2A84B;
+            --warn-soft: rgba(226, 168, 75, 0.16);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.45;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid transparent;
+            background: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 30;
+            padding: 20px 14px 16px;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 10px 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            border: 1px solid var(--accent);
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-soft);
+        }
+
+        .nav-group {
+            margin-bottom: 6px;
+        }
+
+        .nav-section-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .nav-section-btn:hover {
+            background: var(--surface-alt);
+        }
+
+        .nav-section-btn.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .nav-section-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .nav-chevron {
+            font-size: 11px;
+            color: var(--text-soft);
+            transition: transform 0.15s ease;
+        }
+
+        .nav-group.open .nav-chevron {
+            transform: rotate(90deg);
+        }
+
+        .nav-sublist {
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            padding: 4px 0 6px 26px;
+        }
+
+        .nav-group.open .nav-sublist {
+            display: flex;
+        }
+
+        .nav-sub-btn {
+            text-align: left;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-sub-btn:hover {
+            background: var(--surface-alt);
+            color: var(--text);
+        }
+
+        .nav-sub-btn.active {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .theme-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        /* Main Workspace */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+        }
+
+        .page-kicker {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 650;
+            letter-spacing: -0.015em;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Level Selector */
+        .level-bar {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .level-btn {
+            padding: 6px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .level-btn:hover {
+            color: var(--text);
+            background: var(--surface-subtle);
+        }
+
+        .level-btn.active {
+            background: var(--accent);
+            color: var(--accent-contrast);
+        }
+
+        /* Speak Button */
+        .speak-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 550;
+        }
+
+        .speak-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .speak-btn.speaking {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--accent-contrast);
+        }
+
+        .content {
+            padding: 24px 28px 48px;
+            max-width: 1220px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Cards & Controls */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .pill-btn {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 13px;
+            font-weight: 550;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .pill-btn.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 650;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-weight: 550;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-subtle);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            background: var(--surface-alt);
+            color: var(--text-muted);
+        }
+
+        .badge.accent {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .badge.success {
+            background: var(--success-soft);
+            color: var(--success);
+        }
+
+        .badge.warn {
+            background: var(--warn-soft);
+            color: var(--warn);
+        }
+
+        /* Visual Stage */
+        .visual-stage {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 14px 0;
+            overflow-x: auto;
+        }
+
+        .visual-stage svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .step-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .step-chip {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 13px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-chip.current {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .step-chip.done {
+            border-color: var(--success);
+            color: var(--text);
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Practice Two-Column Layout */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .problem-display {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            padding: 14px 16px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .answer-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .answer-input {
+            padding: 10px 14px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-strong);
+            background: var(--surface);
+            width: 170px;
+            outline: none;
+        }
+
+        .answer-input:focus {
+            border-color: var(--accent);
+        }
+
+        .feedback-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 550;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .feedback-box.ok {
+            background: var(--success-soft);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .feedback-box.retry {
+            background: var(--warn-soft);
+            border: 1px solid var(--warn);
+            color: var(--warn);
+        }
+
+        /* Quizzes Layout */
+        .quiz-top-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .select-control {
+            width: 100%;
+            padding: 8px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 13.5px;
+        }
+
+        .quiz-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Results Dashboard */
+        .filters-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            background: var(--surface);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .period-picker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px 6px;
+        }
+
+        .period-label {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 0 8px;
+            min-width: 145px;
+            text-align: center;
+        }
+
+        .meters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 16px 0 22px;
+        }
+
+        .meter-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .meter-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .meter-pct {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--surface-alt);
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .review-q-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            background: var(--surface-subtle);
+        }
+
+        .review-q-card.wrong {
+            border-left: 4px solid var(--warn);
+        }
+
+        .review-q-card.right {
+            border-left: 4px solid var(--success);
+        }
+
+        .similar-inline-box {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 1px dashed var(--accent);
+        }
+
+        /* Interactive Tool Helpers */
+        .pv-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(95px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 580px;
+        }
+
+        .pv-col {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .pv-col-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            margin-bottom: 6px;
+        }
+
+        .pv-tokens {
+            min-height: 68px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            align-content: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .pv-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            background: var(--accent);
+        }
+
+        .pv-dot.tens {
+            background: var(--blue);
+            width: 24px;
+            height: 10px;
+        }
+
+        .pv-dot.hundreds {
+            background: var(--amber);
+            width: 20px;
+            height: 20px;
+        }
+
+        .pv-dot.thousands {
+            background: var(--success);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+        }
+
+        .hundred-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 18px);
+            gap: 2px;
+            padding: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .hg-cell {
+            width: 18px;
+            height: 18px;
+            border-radius: 2px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .hg-cell.filled {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 960px) {
+
+            .practice-grid,
+            .quiz-top-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 740px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.2s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .meters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">M</div>
+            <div>
+                <div class="brand-title">Math Studio</div>
+                <div class="brand-sub">Visual &amp; Spoken</div>
+            </div>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Main Navigation"></nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="theme-toggle-btn" type="button">
+                <span id="theme-label">☀️ Light Studio</span>
+                <span class="badge">Switch</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menu">☰</button>
+                <div>
+                    <div class="page-kicker" id="page-kicker">Learning</div>
+                    <h1 class="page-title" id="page-title">Places</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="level-bar" role="group" aria-label="Learning Level">
+                    <button class="level-btn" data-level="basics" type="button">● Basics</button>
+                    <button class="level-btn" data-level="mid" type="button">●● Mid</button>
+                    <button class="level-btn" data-level="p6" type="button">●●● P6</button>
+                </div>
+                <button class="speak-btn" id="header-speak-btn" type="button" title="Read screen aloud">
+                    🔊 <span>Read</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="content" id="app-content"></main>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* =========================================================
+               1. CONSTANTS, CATEGORIES & LEARNING METHODS
+            ========================================================= */
+            const CATEGORIES = [
+                { id: "places", label: "Places", icon: "⊞" },
+                { id: "addition", label: "Addition", icon: "＋" },
+                { id: "subtraction", label: "Subtraction", icon: "－" },
+                { id: "multiplication", label: "Multiplication", icon: "×" },
+                { id: "division", label: "Division", icon: "÷" },
+                { id: "decimals_fractions", label: "Decimals & Fractions", icon: "½" }
+            ];
+
+            const QUIZ_TYPES = [
+                ...CATEGORIES,
+                { id: "mixed", label: "Mixed", icon: "◈" }
+            ];
+
+            const LEVELS = [
+                { id: "basics", label: "Basics" },
+                { id: "mid", label: "Mid" },
+                { id: "p6", label: "P6" }
+            ];
+
+            const LEARNING_METHODS = {
+                places: [
+                    { id: "bundle_trade", name: "Bundle & Trade Columns", icon: "⊞", cue: "Trade 10 in one spot for 1 in the next spot up." },
+                    { id: "expanded_cards", name: "Expanded Value Bars", icon: "▤", cue: "See what each digit is actually worth." },
+                    { id: "shift_hops", name: "Place-Value Shift (×10 / ÷10)", icon: "⇄", cue: "Watch digits hop left or right across columns." },
+                    { id: "decimal_anchor", name: "Decimal Point & Ones Anchor", icon: "◉", cue: "Anchor on the ones spot; tenths sit right after the dot." },
+                    { id: "number_zoom", name: "Number Line Zoom", icon: "⌖", cue: "Zoom into 10 equal tenths between two whole numbers." },
+                    { id: "rounding_line", name: "Rounding Nearest-Neighbor", icon: "⌒", cue: "Compare against the halfway landmark." }
+                ],
+                addition: [
+                    { id: "make_ten", name: "Make-a-Ten / Compensation", icon: "◎", cue: "Take a small piece to reach a friendly multiple of 10." },
+                    { id: "partial_sums", name: "Place-Value Splitting", icon: "▥", cue: "Add tens together and ones together, then combine." },
+                    { id: "jump_line", name: "Number Line / Jump-Line", icon: "↷", cue: "Start at the bigger number and hop in clean chunks." },
+                    { id: "tally_group", name: "Tally / Stick Grouping", icon: "卌", cue: "Group strokes into bundles of 5 or 10." },
+                    { id: "number_bonds", name: "Number Bonds (Part–Whole)", icon: "⑂", cue: "Split one number into two parts to make a friendly ten." },
+                    { id: "base_ten", name: "Base-Ten Blocks", icon: "▦", cue: "Combine tens rods and ones cubes; trade 10 ones for 1 ten." }
+                ],
+                subtraction: [
+                    { id: "counting_up", name: "Counting Up (Distance)", icon: "↗", cue: "Start at the smaller number and hop up to the larger number." },
+                    { id: "constant_diff", name: "Constant Difference", icon: "⇆", cue: "Shift both numbers by the same amount to skip zero-borrowing." },
+                    { id: "bar_model", name: "Singapore Bar Model", icon: "▭", cue: "Draw the whole bar, mark off the known part, find what remains." },
+                    { id: "strike_lines", name: "Strike-Through Lines", icon: "⊘", cue: "Draw lines for the start and cross out what is taken away." },
+                    { id: "gap_line", name: "Gap Line", icon: "↔", cue: "Mark both numbers on a line and measure the space between." },
+                    { id: "unbundle_blocks", name: "Bundling Sticks / Blocks", icon: "▤", cue: "Unbundle one ten into 10 ones only when needed." }
+                ],
+                multiplication: [
+                    { id: "area_model", name: "Area Model / Grid", icon: "田", cue: "Split each number by place value into boxes, then add the boxes." },
+                    { id: "double_halve", name: "Doubling & Halving", icon: "⚖", cue: "Halve one even number and double the other for an easy fact." },
+                    { id: "anchor_facts", name: "Anchor Facts (Build Up/Down)", icon: "⚓", cue: "Use ×5 or ×10 first, then add or subtract the extra chunk." },
+                    { id: "intersecting_lines", name: "Japanese Intersecting Lines", icon: "╳", cue: "Cross slanted lines and count dot intersections by place." },
+                    { id: "equal_arrays", name: "Equal Groups / Arrays", icon: "⠿", cue: "See rows and columns as organized equal groups." }
+                ],
+                division: [
+                    { id: "chunking", name: "Chunking / Partial Quotients", icon: "✂", cue: "Subtract big friendly multiples of the divisor until 0 remains." },
+                    { id: "think_mult", name: "Think Multiplication", icon: "↺", cue: "Ask: divisor times what equals the total? Build with friendly chunks." },
+                    { id: "equal_sharing", name: "Equal Sharing Bar / Boxes", icon: "⊞", cue: "Deal big friendly amounts evenly into each box." },
+                    { id: "line_sections", name: "Line-Section Distribution", icon: "⫼", cue: "Make equal sections and deal marks evenly into each." }
+                ],
+                decimals_fractions: [
+                    { id: "fraction_bars", name: "Fraction Strips / Bars", icon: "▰", cue: "Shade equal parts of a whole bar to compare sizes." },
+                    { id: "landmark_line", name: "Number Line (0, ½, 1)", icon: "⌖", cue: "Place fractions and decimals around 0, halfway, and 1." },
+                    { id: "decimal_grid", name: "10×10 Decimal Grid", icon: "▦", cue: "1 row = 0.1 (tenth), 1 square = 0.01 (hundredth)." },
+                    { id: "equiv_split", name: "Equivalent Fraction Split", icon: "⊟", cue: "Cut pieces into smaller equal parts—same length, new name." },
+                    { id: "money_anchor", name: "Money & Meter Anchor", icon: "$", cue: "Link quarters and tenths to $0.25, $0.50, and meters." },
+                    { id: "p6_bar_share", name: "P6 Bar: Fraction, Ratio & %", icon: "▥", cue: "See shaded vs. unshaded parts as fraction, ratio, and percent." },
+                    { id: "fraction_of_set", name: "Fraction of a Set", icon: "⠿", cue: "Split the total into equal boxes, then count the chosen boxes." }
+                ]
+            };
+
+            /* =========================================================
+               2. STORAGE & APPLICATION STATE
+            ========================================================= */
+            const STORAGE_KEY = "math_studio_v1";
+
+            function loadStorage() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) { }
+                return {
+                    theme: "light",
+                    level: "basics",
+                    completedQuizzes: [],
+                    incompleteQuizzes: []
+                };
+            }
+
+            function saveStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        theme: state.theme,
+                        level: state.level,
+                        completedQuizzes: state.completedQuizzes,
+                        incompleteQuizzes: state.incompleteQuizzes
+                    }));
+                } catch (e) { }
+            }
+
+            const saved = loadStorage();
+
+            const state = {
+                theme: saved.theme || "light",
+                section: "learning", // learning | practice | quizzes | results
+                subTopic: "places",  // category id or 'mixed'
+                level: saved.level || "basics",
+                openMenus: { learning: true, practice: false, quizzes: false },
+                // Learning interactive state
+                learnMethodIdx: 0,
+                learnStep: 0,
+                learnCustom: {
+                    pvCols: [0, 2, 4, 8], // thousands, hundreds, tens, ones
+                    gridCount: 35,
+                    barParts: 4,
+                    barShaded: 3,
+                    splitMult: 2
+                },
+                // Practice state
+                practiceProblem: null,
+                practiceUserAns: "",
+                practiceStatus: null, // null | 'ok' | 'retry'
+                practiceShowHint: false,
+                // Quizzes state
+                quizGenCount: 5,
+                quizGenLevel: saved.level || "basics",
+                quizGenType: "addition",
+                activeQuiz: null,
+                completedQuizzes: Array.isArray(saved.completedQuizzes) ? saved.completedQuizzes : [],
+                incompleteQuizzes: Array.isArray(saved.incompleteQuizzes) ? saved.incompleteQuizzes : [],
+                expandedQuizId: null,
+                // Results state
+                resTimeframe: "overall", // per_quiz | per_day | per_week | per_month | overall
+                resCategory: "all",
+                resLevel: "all",
+                resPeriodIndex: 0,
+                resSelectedQuizId: null,
+                resReviewQuizId: null,
+                retrySimilarState: {} // qIndex -> { question, userAns, status }
+            };
+
+            /* =========================================================
+               3. READ-ALOUD (WEB SPEECH API)
+            ========================================================= */
+            let currentSpeechText = "";
+
+            function speakText(text, btnEl) {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
+                document.querySelectorAll(".speak-btn.speaking").forEach(b => b.classList.remove("speaking"));
+                if (!text) return;
+
+                const clean = text
+                    .replace(/×/g, " times ")
+                    .replace(/÷/g, " divided by ")
+                    .replace(/−|–/g, " minus ")
+                    .replace(/\+/g, " plus ")
+                    .replace(/=/g, " equals ")
+                    .replace(/½/g, "one half")
+                    .replace(/¼/g, "one quarter")
+                    .replace(/¾/g, "three quarters")
+                    .replace(/→/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+
+                const utter = new SpeechSynthesisUtterance(clean);
+                utter.rate = 0.93;
+                utter.pitch = 1.0;
+                if (btnEl) {
+                    btnEl.classList.add("speaking");
+                    utter.onend = () => btnEl.classList.remove("speaking");
+                    utter.onerror = () => btnEl.classList.remove("speaking");
+                }
+                window.speechSynthesis.speak(utter);
+            }
+
+            /* =========================================================
+               4. PROBLEM & VISUAL SVG GENERATOR ENGINE
+            ========================================================= */
+            function randInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            function pick(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            function pickDistinctDigits(count, min = 1, max = 9, exclude = []) {
+                const pool = [];
+                for (let d = min; d <= max; d++) {
+                    if (!exclude.includes(d)) pool.push(d);
+                }
+                for (let i = pool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [pool[i], pool[j]] = [pool[j], pool[i]];
+                }
+                return pool.slice(0, count);
+            }
+
+            function gcd(a, b) {
+                a = Math.abs(a); b = Math.abs(b);
+                while (b) { [a, b] = [b, a % b]; }
+                return a || 1;
+            }
+
+            function normalizeAnswer(val) {
+                if (val === null || val === undefined) return "";
+                let s = String(val).trim().toLowerCase().replace(/\$/g, "").replace(/,/g, "").replace(/\s+/g, "");
+                if (s.includes("/")) {
+                    const parts = s.split("/");
+                    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1]) && Number(parts[1]) !== 0) {
+                        const num = Number(parts[0]) / Number(parts[1]);
+                        return Number(num.toFixed(4));
+                    }
+                }
+                if (!isNaN(s) && s !== "") return Number(Number(s).toFixed(4));
+                return s;
+            }
+
+            function answersMatch(userVal, correctVal) {
+                const u = normalizeAnswer(userVal);
+                const c = normalizeAnswer(correctVal);
+                if (u === "" || u === null) return false;
+                if (typeof u === "number" && typeof c === "number") {
+                    return Math.abs(u - c) < 0.001;
+                }
+                return String(u) === String(c);
+            }
+
+            /* Visual SVG Builders */
+            function svgJumpLine(start, jumps, end) {
+                // jumps: [{ delta: +15, to: 100 }, { delta: +1, to: 101 }]
+                const w = 480, h = 115, pad = 42;
+                const totalSpan = Math.max(1, Math.abs(end - start));
+                const dir = end >= start ? 1 : -1;
+                let pts = [start];
+                jumps.forEach(j => pts.push(j.to));
+                const xOf = (val) => {
+                    const ratio = Math.abs(val - start) / totalSpan;
+                    return dir >= 0 ? pad + ratio * (w - pad * 2) : (w - pad) - ratio * (w - pad * 2);
+                };
+
+                let arcs = "";
+                let prev = start;
+                jumps.forEach((j, idx) => {
+                    const x1 = xOf(prev);
+                    const x2 = xOf(j.to);
+                    const mid = (x1 + x2) / 2;
+                    const archY = 24 - Math.min(12, idx * 2);
+                    const label = (j.delta >= 0 ? "+" : "") + j.delta;
+                    arcs += `
+        <path d="M ${x1} 74 Q ${mid} ${archY} ${x2} 74" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+        <polygon points="${x2},74 ${x2 - (x2 > x1 ? 6 : -6)},69 ${x2 - (x2 > x1 ? 4 : -4)},76" fill="var(--accent)" />
+        <rect x="${mid - 22}" y="${archY + 4}" width="44" height="19" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/>
+        <text x="${mid}" y="${archY + 17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">${label}</text>
+      `;
+                    prev = j.to;
+                });
+
+                let ticks = "";
+                pts.forEach((p, i) => {
+                    const x = xOf(p);
+                    const isEnd = i === pts.length - 1;
+                    ticks += `
+        <circle cx="${x}" cy="74" r="${isEnd ? 5 : 4}" fill="${isEnd ? "var(--amber)" : "var(--blue)"}" />
+        <text x="${x}" y="97" text-anchor="middle" font-size="12.5" font-weight="${isEnd ? "700" : "600"}" fill="var(--text)">${p}</text>
+      `;
+                });
+
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <line x1="24" y1="74" x2="${w - 24}" y2="74" stroke="var(--border-strong)" stroke-width="2" />
+      ${arcs}
+      ${ticks}
+    </svg>`;
+            }
+
+            function svgBarModel(wholeLabel, part1Label, part2Label, ratio1 = 0.6) {
+                const w = 440, h = 104;
+                const barX = 30, barW = 380, barY = 36, barH = 38;
+                const splitW = Math.max(60, Math.min(barW - 60, Math.round(barW * ratio1)));
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <path d="M ${barX} 26 L ${barX} 18 L ${barX + barW} 18 L ${barX + barW} 26" fill="none" stroke="var(--text-muted)" stroke-width="1.5"/>
+      <rect x="${barX + barW / 2 - 44}" y="6" width="88" height="20" rx="4" fill="var(--surface)" />
+      <text x="${barX + barW / 2}" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">${wholeLabel}</text>
+      <rect x="${barX}" y="${barY}" width="${splitW}" height="${barH}" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.8"/>
+      <text x="${barX + splitW / 2}" y="${barY + 23}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">${part1Label}</text>
+      <rect x="${barX + splitW}" y="${barY}" width="${barW - splitW}" height="${barH}" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
+      <text x="${barX + splitW + (barW - splitW) / 2}" y="${barY + 23}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">${part2Label}</text>
+    </svg>`;
+            }
+
+            function svgAreaModel(a1, a2, b1, b2) {
+                const w = 360, h = 175;
+                const x0 = 75, y0 = 38, cw = 125, ch = 54;
+                const hasCols2 = b2 > 0;
+                const hasRows2 = a2 > 0;
+                const cols = hasCols2 ? 2 : 1;
+                const rows = hasRows2 ? 2 : 1;
+                let cells = "";
+                const topVals = hasCols2 ? [b1, b2] : [b1];
+                const sideVals = hasRows2 ? [a1, a2] : [a1];
+
+                topVals.forEach((tv, c) => {
+                    cells += `<text x="${x0 + c * cw + cw / 2}" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">${tv}</text>`;
+                });
+                sideVals.forEach((sv, r) => {
+                    cells += `<text x="${x0 - 14}" y="${y0 + r * ch + ch / 2 + 5}" text-anchor="end" font-size="13" font-weight="700" fill="var(--amber)">${sv}</text>`;
+                });
+
+                sideVals.forEach((sv, r) => {
+                    topVals.forEach((tv, c) => {
+                        const prod = Number((sv * tv).toFixed(2));
+                        cells += `
+          <rect x="${x0 + c * cw}" y="${y0 + r * ch}" width="${cw}" height="${ch}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="${x0 + c * cw + cw / 2}" y="${y0 + r * ch + 22}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${sv} × ${tv}</text>
+          <text x="${x0 + c * cw + cw / 2}" y="${y0 + r * ch + 41}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">${prod}</text>
+        `;
+                    });
+                });
+
+                return `<svg viewBox="0 0 ${w} ${rows * ch + 55}" width="${w}" height="${rows * ch + 55}">${cells}</svg>`;
+            }
+
+            function svgFractionBar(totalParts, shadedParts, labelText) {
+                const w = 420, h = 76;
+                const x0 = 20, bw = 380, bh = 34;
+                const pw = bw / totalParts;
+                let rects = "";
+                for (let i = 0; i < totalParts; i++) {
+                    const filled = i < shadedParts;
+                    rects += `<rect x="${x0 + i * pw}" y="12" width="${pw}" height="${bh}" fill="${filled ? "var(--accent)" : "var(--surface)"}" stroke="var(--border-strong)" stroke-width="1.5"/>`;
+                }
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      ${rects}
+      <text x="${w / 2}" y="65" text-anchor="middle" font-size="13" font-weight="650" fill="var(--text)">${labelText}</text>
+    </svg>`;
+            }
+
+            function svgEqualBoxes(groups, perGroupLabel, totalLabel) {
+                const count = Math.min(groups, 6);
+                const w = 440, h = 92;
+                const gap = 10;
+                const boxW = Math.floor((w - 40 - gap * (count - 1)) / count);
+                let boxes = "";
+                for (let i = 0; i < count; i++) {
+                    const x = 20 + i * (boxW + gap);
+                    boxes += `
+        <rect x="${x}" y="28" width="${boxW}" height="44" rx="7" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.6"/>
+        <text x="${x + boxW / 2}" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${perGroupLabel}</text>
+      `;
+                }
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <text x="${w / 2}" y="17" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--text-muted)">${totalLabel} (${groups} equal groups)</text>
+      ${boxes}
+    </svg>`;
+            }
+
+            function svgIntersectingLines(a, b) {
+                const w = 300, h = 150;
+                let lines = "";
+                const stepA = 14, stepB = 14;
+                for (let i = 0; i < a; i++) {
+                    const off = i * stepA;
+                    lines += `<line x1="${50 + off}" y1="125" x2="${150 + off}" y2="25" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>`;
+                }
+                for (let j = 0; j < b; j++) {
+                    const off = j * stepB;
+                    lines += `<line x1="${50 + off}" y1="25" x2="${150 + off}" y2="125" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>`;
+                }
+                // Dots at intersections
+                let dots = "";
+                for (let i = 0; i < a; i++) {
+                    for (let j = 0; j < b; j++) {
+                        const cx = 100 + (i + j) * 7;
+                        const cy = 75 + (j - i) * 7;
+                        dots += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="var(--accent)" />`;
+                    }
+                }
+                return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${lines}${dots}</svg>`;
+            }
+
+            /* Problem Generator per Category + Level + Pattern */
+            function generateProblem(category, level, forcedPattern = null) {
+                const cat = category === "mixed" ? pick(CATEGORIES).id : category;
+
+                if (cat === "places") {
+                    const patterns = ["digit_value", "shift_10", "round_num"];
+                    const pat = forcedPattern || pick(patterns);
+                    if (pat === "digit_value") {
+                        if (level === "basics") {
+                            const [h, t, o] = pickDistinctDigits(3, 1, 9);
+                            const num = h * 100 + t * 10 + o;
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Expanded Value Bars",
+                                prompt: `In ${num}, what is the value of the digit ${t}?`,
+                                spoken: `In ${num}, what is the value of the digit ${t}?`,
+                                answer: t * 10,
+                                hint: `${t} is in the tens spot (${t} × 10).`,
+                                steps: [`${h} hundreds = ${h * 100}`, `${t} tens = ${t * 10}`, `${o} ones = ${o}`],
+                                visualSvg: svgBarModel(`${num} = ${h * 100} + ${t * 10} + ${o}`, `${h * 100}`, `${t * 10} + ${o}`, 0.55)
+                            };
+                        } else if (level === "mid") {
+                            const th = randInt(1, 8);
+                            const [h, t, o] = pickDistinctDigits(3, 0, 9, [th]);
+                            const num = th * 1000 + h * 100 + t * 10 + o;
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Expanded Value Bars",
+                                prompt: `In ${num.toLocaleString()}, what is the value of the digit ${h}?`,
+                                spoken: `In ${num}, what is the value of the digit ${h}?`,
+                                answer: h * 100,
+                                hint: `${h} sits in the hundreds column (${h} × 100).`,
+                                steps: [`${th} thousands = ${th * 1000}`, `${h} hundreds = ${h * 100}`, `Remaining = ${t * 10 + o}`],
+                                visualSvg: svgBarModel(`${num}`, `${th * 1000} + ${h * 100}`, `${t * 10 + o}`, 0.65)
+                            };
+                        } else {
+                            const [o, tn, hn] = pickDistinctDigits(3, 1, 9);
+                            const num = Number((o + tn * 0.1 + hn * 0.01).toFixed(2));
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Decimal Point & Ones Anchor",
+                                prompt: `In ${num}, what is the value of the digit ${hn}?`,
+                                spoken: `In ${num}, what is the value of the digit ${hn}?`,
+                                answer: Number((hn * 0.01).toFixed(2)),
+                                hint: `Two places right of the decimal point is hundredths (${hn} × 0.01).`,
+                                steps: [`${o} ones = ${o}`, `${tn} tenths = 0.${tn}`, `${hn} hundredths = 0.0${hn}`],
+                                visualSvg: svgBarModel(`${num}`, `${o} + 0.${tn}`, `0.0${hn}`, 0.7)
+                            };
+                        }
+                    }
+                    if (pat === "shift_10") {
+                        if (level === "basics") {
+                            const n = randInt(12, 89);
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Place-Value Shift (×10 / ÷10)",
+                                prompt: `${n} × 10 = ?`,
+                                spoken: `${n} times 10 equals what?`,
+                                answer: n * 10,
+                                hint: "Every digit hops 1 place left; 0 fills the ones spot.",
+                                steps: [`Start: ${n}`, `Shift 1 place left`, `Result: ${n * 10}`],
+                                visualSvg: svgJumpLine(0, [{ delta: `×10`, to: n * 10 }], n * 10)
+                            };
+                        } else if (level === "mid") {
+                            const n = randInt(2, 9) * 100 + randInt(1, 9) * 10;
+                            return {
+                                category: cat, level, pattern: pat,
+                                prompt: `${n} ÷ 10 = ?`,
+                                spoken: `${n} divided by 10 equals what?`,
+                                answer: n / 10,
+                                hint: "Every digit hops 1 place right when dividing by 10.",
+                                steps: [`Start: ${n}`, `Shift 1 place right`, `Result: ${n / 10}`],
+                                visualSvg: svgBarModel(`${n} ÷ 10`, `${n / 10}`, `1 of 10 parts`, 0.5)
+                            };
+                        } else {
+                            const whole = randInt(2, 9), dec = randInt(1, 9);
+                            const n = Number(`${whole}.${dec}`);
+                            const ans = Number((n * 100).toFixed(0));
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Place-Value Shift (×10 / ÷10)",
+                                prompt: `${n} × 100 = ?`,
+                                spoken: `${n} times 100 equals what?`,
+                                answer: ans,
+                                hint: "Multiplying by 100 hops digits 2 places to the left.",
+                                steps: [`${n} × 10 = ${whole}${dec}`, `× 10 again = ${ans}`],
+                                visualSvg: svgJumpLine(n, [{ delta: "×10", to: whole * 10 + dec }, { delta: "×10", to: ans }], ans)
+                            };
+                        }
+                    }
+                    // rounding
+                    if (level === "basics") {
+                        const base = randInt(2, 8) * 10;
+                        const unit = pick([2, 3, 7, 8]);
+                        const n = base + unit;
+                        const ans = unit >= 5 ? base + 10 : base;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Rounding Nearest-Neighbor",
+                            prompt: `Round ${n} to the nearest 10`,
+                            spoken: `Round ${n} to the nearest 10`,
+                            answer: ans,
+                            hint: `Halfway between ${base} and ${base + 10} is ${base + 5}.`,
+                            steps: [`Neighbors: ${base} and ${base + 10}`, `Halfway: ${base + 5}`, `Nearest 10: ${ans}`],
+                            visualSvg: svgJumpLine(base, [{ delta: `+${unit}`, to: n }, { delta: `+${10 - unit}`, to: base + 10 }], base + 10)
+                        };
+                    } else if (level === "mid") {
+                        const base = randInt(2, 8) * 100;
+                        const rem = pick([24, 38, 62, 79]);
+                        const n = base + rem;
+                        const ans = rem >= 50 ? base + 100 : base;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Rounding Nearest-Neighbor",
+                            prompt: `Round ${n} to the nearest 100`,
+                            spoken: `Round ${n} to the nearest 100`,
+                            answer: ans,
+                            hint: `Halfway between ${base} and ${base + 100} is ${base + 50}.`,
+                            steps: [`Neighbors: ${base} and ${base + 100}`, `Halfway: ${base + 50}`, `Nearest 100: ${ans}`],
+                            visualSvg: svgJumpLine(base, [{ delta: `+${rem}`, to: n }, { delta: `+${100 - rem}`, to: base + 100 }], base + 100)
+                        };
+                    } else {
+                        const w = randInt(3, 14);
+                        const t = pick([2, 3, 6, 8]);
+                        const n = Number(`${w}.${t}`);
+                        const ans = t >= 5 ? w + 1 : w;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Rounding Nearest-Neighbor",
+                            prompt: `Round ${n} to the nearest whole number`,
+                            spoken: `Round ${n} to the nearest whole number`,
+                            answer: ans,
+                            hint: `Compare ${n} to the halfway mark ${w}.5.`,
+                            steps: [`Between ${w} and ${w + 1}`, `Halfway is ${w}.5`, `Nearest whole: ${ans}`],
+                            visualSvg: svgJumpLine(w, [{ delta: `+0.${t}`, to: n }, { delta: `+0.${10 - t}`, to: w + 1 }], w + 1)
+                        };
+                    }
+                }
+
+                if (cat === "addition") {
+                    const patterns = ["make_ten", "partial_sums", "jump_line"];
+                    const pat = forcedPattern || pick(patterns);
+                    if (level === "basics") {
+                        const a = randInt(2, 6) * 10 + pick([7, 8, 9]);
+                        const need = 10 - (a % 10);
+                        const b = need + randInt(4, 15);
+                        const ans = a + b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: pat === "partial_sums" ? "Place-Value Splitting" : "Make-a-Ten / Jump-Line",
+                            prompt: `${a} + ${b} = ?`,
+                            spoken: `${a} plus ${b} equals what?`,
+                            answer: ans,
+                            hint: `Hop +${need} from ${a} to reach ${a + need}, then add ${b - need}.`,
+                            steps: [`${a} + ${need} = ${a + need}`, `${a + need} + ${b - need} = ${ans}`],
+                            visualSvg: svgJumpLine(a, [{ delta: need, to: a + need }, { delta: b - need, to: ans }], ans)
+                        };
+                    } else if (level === "mid") {
+                        const a = randInt(12, 48) * 10 + pick([6, 7, 8, 9]);
+                        const need = 10 - (a % 10);
+                        const b = need + randInt(15, 65);
+                        const ans = a + b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Number Line / Jump-Line",
+                            prompt: `${a} + ${b} = ?`,
+                            spoken: `${a} plus ${b} equals what?`,
+                            answer: ans,
+                            hint: `Reach ${a + need} first by adding ${need}, then add ${b - need}.`,
+                            steps: [`${a} + ${need} = ${a + need}`, `${a + need} + ${b - need} = ${ans}`],
+                            visualSvg: svgJumpLine(a, [{ delta: need, to: a + need }, { delta: b - need, to: ans }], ans)
+                        };
+                    } else {
+                        const a = Number((randInt(12, 45) / 10).toFixed(1));
+                        const b = Number((randInt(14, 38) / 10).toFixed(1));
+                        const ans = Number((a + b).toFixed(1));
+                        const toWhole = Number((Math.ceil(a) - a).toFixed(1)) || 1;
+                        const midVal = Number((a + toWhole).toFixed(1));
+                        const rem = Number((b - toWhole).toFixed(1));
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Decimal Jump-Line",
+                            prompt: `${a} + ${b} = ?`,
+                            spoken: `${a} plus ${b} equals what?`,
+                            answer: ans,
+                            hint: `Add the whole parts and tenths separately, or hop to the next whole number.`,
+                            steps: [`${a} + ${toWhole} = ${midVal}`, `${midVal} + ${rem} = ${ans}`],
+                            visualSvg: svgJumpLine(a, [{ delta: toWhole, to: midVal }, { delta: rem, to: ans }], ans)
+                        };
+                    }
+                }
+
+                if (cat === "subtraction") {
+                    const patterns = ["counting_up", "constant_diff", "bar_model"];
+                    const pat = forcedPattern || pick(patterns);
+                    if (level === "basics") {
+                        const b = randInt(2, 6) * 10 + pick([6, 7, 8, 9]);
+                        const toTen = 10 - (b % 10);
+                        const extra = randInt(4, 14);
+                        const a = b + toTen + extra;
+                        const ans = a - b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: pat === "bar_model" ? "Singapore Bar Model" : "Counting Up (Distance)",
+                            prompt: `${a} − ${b} = ?`,
+                            spoken: `${a} minus ${b} equals what?`,
+                            answer: ans,
+                            hint: `Start at ${b}, hop +${toTen} to ${b + toTen}, then +${extra} to ${a}.`,
+                            steps: [`${b} + ${toTen} = ${b + toTen}`, `${b + toTen} + ${extra} = ${a}`, `Gap = ${toTen} + ${extra} = ${ans}`],
+                            visualSvg: pat === "bar_model"
+                                ? svgBarModel(`Whole: ${a}`, `Known: ${b}`, `Left: ? (${ans})`, b / a)
+                                : svgJumpLine(b, [{ delta: toTen, to: b + toTen }, { delta: extra, to: a }], a)
+                        };
+                    } else if (level === "mid") {
+                        const roundTop = pick([200, 300, 400, 500]);
+                        const b = roundTop - randInt(34, 148);
+                        const ans = roundTop - b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Constant Difference",
+                            prompt: `${roundTop} − ${b} = ?`,
+                            spoken: `${roundTop} minus ${b} equals what?`,
+                            answer: ans,
+                            hint: `Subtract 1 from both numbers: ${roundTop - 1} − ${b - 1} avoids borrowing across zeros.`,
+                            steps: [`Shift both by −1`, `${roundTop - 1} − ${b - 1}`, `Answer = ${ans}`],
+                            visualSvg: svgBarModel(`Whole: ${roundTop}`, `Part: ${b}`, `Gap: ${ans}`, b / roundTop)
+                        };
+                    } else {
+                        const a = Number((randInt(45, 95) / 10).toFixed(1));
+                        const b = Number((randInt(14, 42) / 10).toFixed(1));
+                        const ans = Number((a - b).toFixed(1));
+                        const nextWhole = Math.ceil(b);
+                        const step1 = Number((nextWhole - b).toFixed(1));
+                        const step2 = Number((a - nextWhole).toFixed(1));
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Counting Up with Decimals",
+                            prompt: `${a} − ${b} = ?`,
+                            spoken: `${a} minus ${b} equals what?`,
+                            answer: ans,
+                            hint: `Count up from ${b} to ${nextWhole} (+${step1}), then to ${a} (+${step2}).`,
+                            steps: [`${b} + ${step1} = ${nextWhole}`, `${nextWhole} + ${step2} = ${a}`, `Difference = ${ans}`],
+                            visualSvg: svgJumpLine(b, [{ delta: step1, to: nextWhole }, { delta: step2, to: a }], a)
+                        };
+                    }
+                }
+
+                if (cat === "multiplication") {
+                    const patterns = ["area_model", "double_halve", "anchor_facts"];
+                    const pat = forcedPattern || pick(patterns);
+                    if (level === "basics") {
+                        const a = pick([6, 7, 8, 9]);
+                        const b = pick([4, 6, 7, 8]);
+                        const ans = a * b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Anchor Facts (Build Up)",
+                            prompt: `${a} × ${b} = ?`,
+                            spoken: `${a} times ${b} equals what?`,
+                            answer: ans,
+                            hint: `Split ${a} into 5 + ${a - 5}: (5 × ${b}) + (${a - 5} × ${b}).`,
+                            steps: [`5 × ${b} = ${5 * b}`, `${a - 5} × ${b} = ${(a - 5) * b}`, `${5 * b} + ${(a - 5) * b} = ${ans}`],
+                            visualSvg: svgAreaModel(5, a - 5, b, 0)
+                        };
+                    } else if (level === "mid") {
+                        const t1 = randInt(1, 3) * 10, o1 = randInt(2, 7);
+                        const t2 = 10, o2 = randInt(2, 6);
+                        const a = t1 + o1, b = t2 + o2;
+                        const ans = a * b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Area Model / Grid",
+                            prompt: `${a} × ${b} = ?`,
+                            spoken: `${a} times ${b} equals what?`,
+                            answer: ans,
+                            hint: `Split into (${t1} + ${o1}) × (${t2} + ${o2}) and add the 4 boxes.`,
+                            steps: [
+                                `${t1}×${t2}=${t1 * t2}, ${t1}×${o2}=${t1 * o2}`,
+                                `${o1}×${t2}=${o1 * t2}, ${o1}×${o2}=${o1 * o2}`,
+                                `Total = ${ans}`
+                            ],
+                            visualSvg: svgAreaModel(t1, o1, t2, o2)
+                        };
+                    } else {
+                        const whole = randInt(2, 6), dec = pick([2, 4, 5, 6]);
+                        const a = Number(`${whole}.${dec}`);
+                        const b = pick([4, 5, 6, 8]);
+                        const ans = Number((a * b).toFixed(1));
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Decimal Area Grid",
+                            prompt: `${a} × ${b} = ?`,
+                            spoken: `${a} times ${b} equals what?`,
+                            answer: ans,
+                            hint: `Multiply (${whole} × ${b}) + (0.${dec} × ${b}).`,
+                            steps: [`${whole} × ${b} = ${whole * b}`, `0.${dec} × ${b} = ${Number((dec * 0.1 * b).toFixed(1))}`, `Total = ${ans}`],
+                            visualSvg: svgAreaModel(whole, Number((dec * 0.1).toFixed(1)), b, 0)
+                        };
+                    }
+                }
+
+                if (cat === "division") {
+                    const patterns = ["chunking", "think_mult", "equal_sharing"];
+                    const pat = forcedPattern || pick(patterns);
+                    if (level === "basics") {
+                        const div = pick([3, 4, 5, 6]);
+                        const quot = randInt(6, 12);
+                        const total = div * quot;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Equal Sharing Boxes",
+                            prompt: `${total} ÷ ${div} = ?`,
+                            spoken: `${total} divided by ${div} equals what?`,
+                            answer: quot,
+                            hint: `Share ${total} equally into ${div} boxes: put 5 in each first, then the rest.`,
+                            steps: [`Put 5 in each box = ${div * 5}`, `Remaining = ${total - div * 5} (${quot - 5} more each)`, `Each box gets ${quot}`],
+                            visualSvg: svgEqualBoxes(div, `${quot}`, `Total: ${total}`)
+                        };
+                    } else if (level === "mid") {
+                        const div = pick([4, 6, 7, 8]);
+                        const extra = randInt(3, 9);
+                        const quot = 10 + extra;
+                        const total = div * quot;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Chunking / Partial Quotients",
+                            prompt: `${total} ÷ ${div} = ?`,
+                            spoken: `${total} divided by ${div} equals what?`,
+                            answer: quot,
+                            hint: `Pull out 10 groups of ${div} (${div * 10}), then see how many groups remain.`,
+                            steps: [`10 × ${div} = ${div * 10} (left: ${total - div * 10})`, `${extra} × ${div} = ${extra * div} (left: 0)`, `10 + ${extra} = ${quot}`],
+                            visualSvg: svgBarModel(`Total: ${total}`, `10 × ${div} = ${div * 10}`, `${extra} × ${div} = ${extra * div}`, 0.62)
+                        };
+                    } else {
+                        const div = pick([4, 5, 6, 8]);
+                        const quot = Number((randInt(14, 36) / 10).toFixed(1));
+                        const total = Number((div * quot).toFixed(1));
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Think Multiplication (Decimals)",
+                            prompt: `${total} ÷ ${div} = ?`,
+                            spoken: `${total} divided by ${div} equals what?`,
+                            answer: quot,
+                            hint: `Ask: ${div} × what = ${total}?`,
+                            steps: [`${div} × ${Math.floor(quot)} = ${(div * Math.floor(quot)).toFixed(0)}`, `Remaining = ${Number((total - div * Math.floor(quot)).toFixed(1))}`, `Answer = ${quot}`],
+                            visualSvg: svgEqualBoxes(div, `${quot}`, `Total: ${total}`)
+                        };
+                    }
+                }
+
+                // decimals_fractions
+                const patterns = ["frac_to_dec", "frac_of_set", "p6_percent_ratio"];
+                const pat = forcedPattern || pick(patterns);
+                if (level === "basics") {
+                    const pairs = [
+                        { frac: "1/2", dec: 0.5, parts: 2, shaded: 1 },
+                        { frac: "1/4", dec: 0.25, parts: 4, shaded: 1 },
+                        { frac: "3/4", dec: 0.75, parts: 4, shaded: 3 },
+                        { frac: "3/10", dec: 0.3, parts: 10, shaded: 3 },
+                        { frac: "7/10", dec: 0.7, parts: 10, shaded: 7 }
+                    ];
+                    const item = pick(pairs);
+                    return {
+                        category: "decimals_fractions", level, pattern: pat,
+                        methodName: "Fraction Strip to Decimal",
+                        prompt: `Write ${item.frac} as a decimal`,
+                        spoken: `Write ${item.frac.replace("/", " over ")} as a decimal`,
+                        answer: item.dec,
+                        hint: `Think of $${item.dec.toFixed(2)} out of $1.00.`,
+                        steps: [`${item.shaded} out of ${item.parts} equal parts`, `Decimal = ${item.dec}`],
+                        visualSvg: svgFractionBar(item.parts, item.shaded, `${item.frac} = ${item.dec}`)
+                    };
+                } else if (level === "mid") {
+                    const den = pick([3, 4, 5]);
+                    const num = randInt(1, den - 1);
+                    const groupSize = randInt(4, 9);
+                    const total = den * groupSize;
+                    const ans = num * groupSize;
+                    return {
+                        category: "decimals_fractions", level, pattern: pat,
+                        methodName: "Fraction of a Set",
+                        prompt: `Find ${num}/${den} of ${total}`,
+                        spoken: `Find ${num} over ${den} of ${total}`,
+                        answer: ans,
+                        hint: `Split ${total} into ${den} equal groups, then take ${num} group(s).`,
+                        steps: [`1/${den} of ${total} = ${total} ÷ ${den} = ${groupSize}`, `${num}/${den} = ${num} × ${groupSize} = ${ans}`],
+                        visualSvg: svgEqualBoxes(den, `${groupSize}`, `${total} split into ${den} groups`)
+                    };
+                } else {
+                    // P6: Percentage / Ratio bar bridge
+                    const presets = [
+                        { pct: 25, whole: 80, ans: 20, parts: 4, shaded: 1 },
+                        { pct: 20, whole: 150, ans: 30, parts: 5, shaded: 1 },
+                        { pct: 40, whole: 50, ans: 20, parts: 5, shaded: 2 },
+                        { pct: 60, whole: 75, ans: 45, parts: 5, shaded: 3 },
+                        { pct: 75, whole: 120, ans: 90, parts: 4, shaded: 3 }
+                    ];
+                    const p = pick(presets);
+                    return {
+                        category: "decimals_fractions", level, pattern: pat,
+                        methodName: "P6 Bar: Percentage & Fraction",
+                        prompt: `Find ${p.pct}% of ${p.whole}`,
+                        spoken: `Find ${p.pct} percent of ${p.whole}`,
+                        answer: p.ans,
+                        hint: `${p.pct}% is ${p.shaded}/${p.parts} of the whole bar.`,
+                        steps: [`${p.pct}% = ${p.shaded}/${p.parts}`, `1 part = ${p.whole} ÷ ${p.parts} = ${p.whole / p.parts}`, `${p.shaded} part(s) = ${p.ans}`],
+                        visualSvg: svgBarModel(`100% = ${p.whole}`, `${p.pct}% (${p.shaded}/${p.parts}) = ${p.ans}`, `${100 - p.pct}% left`, p.pct / 100)
+                    };
+                }
+            }
+
+            function generateSimilarExample(problem) {
+                // Generate another problem of the exact same category, level & pattern with different numbers
+                let ex = generateProblem(problem.category, problem.level, problem.pattern);
+                let guard = 0;
+                while (ex.prompt === problem.prompt && guard < 8) {
+                    ex = generateProblem(problem.category, problem.level, problem.pattern);
+                    guard++;
+                }
+                return ex;
+            }
+
+            /* =========================================================
+               5. INTERACTIVE LEARNING VISUAL RENDERER
+            ========================================================= */
+            function getLearningDemo(cat, methodId, level) {
+                // Returns { title, equation, steps: [], svgHtml, interactiveHtml }
+                if (cat === "places") {
+                    if (methodId === "bundle_trade") {
+                        const cols = state.learnCustom.pvCols;
+                        const total = cols[0] * 1000 + cols[1] * 100 + cols[2] * 10 + cols[3];
+                        const names = ["Thousands", "Hundreds", "Tens", "Ones"];
+                        const dotClasses = ["thousands", "hundreds", "tens", ""];
+                        const gridHtml = `
+          <div style="text-align:center;margin-bottom:10px;font-size:22px;font-weight:700;">
+            Total: <span style="color:var(--accent)">${total.toLocaleString()}</span>
+          </div>
+          <div class="pv-grid">
+            ${cols.map((val, idx) => `
+              <div class="pv-col">
+                <div class="pv-col-title">${names[idx]}</div>
+                <div class="pv-tokens">
+                  ${Array.from({ length: val }).map(() => `<span class="pv-dot ${dotClasses[idx]}"></span>`).join("")}
+                </div>
+                <div style="font-size:16px;font-weight:700;margin-bottom:6px;">${val}</div>
+                <div style="display:flex;gap:4px;justify-content:center;">
+                  <button class="btn-secondary" style="padding:3px 9px;" data-pv-act="dec" data-pv-idx="${idx}">−</button>
+                  <button class="btn-secondary" style="padding:3px 9px;" data-pv-act="inc" data-pv-idx="${idx}">+</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted);">Tap + to reach 10 in a column and watch it trade automatically into 1 of the next column!</div>
+        `;
+                        return {
+                            equation: `${cols[0] * 1000} + ${cols[1] * 100} + ${cols[2] * 10} + ${cols[3]} = ${total}`,
+                            steps: ["Tap + or − in any column", "10 ones trade for 1 ten", "10 tens trade for 1 hundred"],
+                            customHtml: gridHtml
+                        };
+                    }
+                    if (methodId === "expanded_cards") {
+                        const num = level === "basics" ? 345 : level === "mid" ? 4208 : 63.45;
+                        const steps = level === "basics"
+                            ? ["3 hundreds = 300", "4 tens = 40", "5 ones = 5 → 345"]
+                            : level === "mid"
+                                ? ["4 thousands = 4,000", "2 hundreds = 200", "0 tens + 8 ones = 8 → 4,208"]
+                                : ["6 tens + 3 ones = 63", "4 tenths = 0.4", "5 hundredths = 0.05 → 63.45"];
+                        const svg = level === "basics"
+                            ? svgBarModel("345", "300 + 40", "5", 0.78)
+                            : level === "mid"
+                                ? svgBarModel("4,208", "4,000 + 200", "8", 0.8)
+                                : svgBarModel("63.45", "60 + 3", "0.4 + 0.05", 0.65);
+                        return { equation: `${num}`, steps, svgHtml: svg };
+                    }
+                    if (methodId === "shift_hops") {
+                        const eq = level === "basics" ? "35 × 10 = 350" : level === "mid" ? "4,200 ÷ 10 = 420" : "3.45 × 100 = 345";
+                        const steps = level === "basics"
+                            ? ["Start at 35", "Hop 1 place left (×10)", "350"]
+                            : level === "mid"
+                                ? ["Start at 4,200", "Hop 1 place right (÷10)", "420"]
+                                : ["Start at 3.45", "×10 → 34.5", "×100 → 345"];
+                        const svg = level === "basics"
+                            ? svgJumpLine(35, [{ delta: "×10", to: 350 }], 350)
+                            : level === "mid"
+                                ? svgJumpLine(420, [{ delta: "×10", to: 4200 }], 4200)
+                                : svgJumpLine(3.45, [{ delta: "×10", to: 34.5 }, { delta: "×10", to: 345 }], 345);
+                        return { equation: eq, steps, svgHtml: svg };
+                    }
+                    if (methodId === "decimal_anchor") {
+                        const eq = level === "basics" ? "12.3 = 10 + 2 + 0.3" : level === "mid" ? "12.34 = 12 + 0.3 + 0.04" : "8.075 = 8 + 0.07 + 0.005";
+                        const steps = ["Anchor on the Ones spot", "Left of dot: tens, hundreds", "Right of dot: tenths, hundredths"];
+                        const svg = svgBarModel(eq.split("=")[0].trim(), "Whole part (left)", "Decimal part (right)", 0.55);
+                        return { equation: eq, steps, svgHtml: svg };
+                    }
+                    if (methodId === "number_zoom") {
+                        const start = level === "basics" ? 2 : level === "mid" ? 2.4 : 0.7;
+                        const target = level === "basics" ? 2.7 : level === "mid" ? 2.46 : 0.78;
+                        const end = level === "basics" ? 3 : level === "mid" ? 2.5 : 0.8;
+                        return {
+                            equation: `${start} → ${target} → ${end}`,
+                            steps: [`Start at ${start}`, `Step forward to ${target}`, `Next landmark is ${end}`],
+                            svgHtml: svgJumpLine(start, [{ delta: `+${Number((target - start).toFixed(2))}`, to: target }, { delta: `+${Number((end - target).toFixed(2))}`, to: end }], end)
+                        };
+                    }
+                    // rounding_line
+                    const n = level === "basics" ? 68 : level === "mid" ? 648 : 4.73;
+                    const lo = level === "basics" ? 60 : level === "mid" ? 600 : 4.7;
+                    const hi = level === "basics" ? 70 : level === "mid" ? 700 : 4.8;
+                    const ans = level === "basics" ? 70 : level === "mid" ? 600 : 4.7;
+                    return {
+                        equation: `Round ${n} → ${ans}`,
+                        steps: [`Low landmark: ${lo}`, `High landmark: ${hi}`, `Closer to ${ans}`],
+                        svgHtml: svgJumpLine(lo, [{ delta: `+${Number((n - lo).toFixed(2))}`, to: n }, { delta: `+${Number((hi - n).toFixed(2))}`, to: hi }], hi)
+                    };
+                }
+
+                if (cat === "addition") {
+                    if (methodId === "make_ten") {
+                        const a = level === "basics" ? 48 : level === "mid" ? 148 : 3.8;
+                        const add1 = level === "basics" ? 2 : level === "mid" ? 2 : 0.2;
+                        const add2 = level === "basics" ? 25 : level === "mid" ? 35 : 1.5;
+                        const mid = Number((a + add1).toFixed(1));
+                        const end = Number((mid + add2).toFixed(1));
+                        return {
+                            equation: `${a} + ${Number((add1 + add2).toFixed(1))} = ${end}`,
+                            steps: [`${a} + ${add1} = ${mid} (friendly)`, `${mid} + ${add2} = ${end}`],
+                            svgHtml: svgJumpLine(a, [{ delta: add1, to: mid }, { delta: add2, to: end }], end)
+                        };
+                    }
+                    if (methodId === "partial_sums") {
+                        const eq = level === "basics" ? "64 + 39 = 103" : level === "mid" ? "240 + 135 = 375" : "4.6 + 2.8 = 7.4";
+                        const steps = level === "basics"
+                            ? ["Tens: 60 + 30 = 90", "Ones: 4 + 9 = 13", "Combine: 90 + 13 = 103"]
+                            : level === "mid"
+                                ? ["Hundreds: 200 + 100 = 300", "Tens & ones: 40 + 35 = 75", "Combine: 300 + 75 = 375"]
+                                : ["Wholes: 4 + 2 = 6", "Tenths: 0.6 + 0.8 = 1.4", "Combine: 6 + 1.4 = 7.4"];
+                        return {
+                            equation: eq,
+                            steps,
+                            svgHtml: svgBarModel(eq.split("=")[1].trim(), steps[0], steps[1], 0.6)
+                        };
+                    }
+                    if (methodId === "jump_line") {
+                        return {
+                            equation: "85 + 16 = 101",
+                            steps: ["Start at 85", "Jump +15 to 100", "Jump +1 to 101"],
+                            svgHtml: svgJumpLine(85, [{ delta: 15, to: 100 }, { delta: 1, to: 101 }], 101)
+                        };
+                    }
+                    if (methodId === "tally_group") {
+                        return {
+                            equation: "14 + 9 = 23",
+                            steps: ["14 = 1 ten-bundle + 4 singles", "Add 6 from 9 → makes a 2nd ten-bundle", "2 tens + 3 singles = 23"],
+                            svgHtml: svgEqualBoxes(2, "10 bundle", "20 + 3 left = 23")
+                        };
+                    }
+                    if (methodId === "number_bonds") {
+                        return {
+                            equation: "38 + 25 = 63",
+                            steps: ["Split 25 into 2 and 23", "38 + 2 = 40", "40 + 23 = 63"],
+                            svgHtml: svgBarModel("25 split into 2 + 23", "38 + 2 = 40", "+ 23 = 63", 0.55)
+                        };
+                    }
+                    // base_ten
+                    return {
+                        equation: "46 + 18 = 64",
+                        steps: ["4 tens + 1 ten = 5 tens", "6 ones + 8 ones = 14 ones → trade 10 for 1 ten", "6 tens + 4 ones = 64"],
+                        svgHtml: svgBarModel("64", "6 tens (60)", "4 ones (4)", 0.72)
+                    };
+                }
+
+                if (cat === "subtraction") {
+                    if (methodId === "counting_up") {
+                        return {
+                            equation: "103 − 88 = 15",
+                            steps: ["88 + 2 = 90", "90 + 10 = 100", "100 + 3 = 103 → 2 + 10 + 3 = 15"],
+                            svgHtml: svgJumpLine(88, [{ delta: 2, to: 90 }, { delta: 10, to: 100 }, { delta: 3, to: 103 }], 103)
+                        };
+                    }
+                    if (methodId === "constant_diff") {
+                        return {
+                            equation: "200 − 146 = 54",
+                            steps: ["Subtract 1 from both numbers", "199 − 145 (no zero-borrowing!)", "199 − 145 = 54"],
+                            svgHtml: svgBarModel("Same gap: 54", "200 − 146", "199 − 145", 0.5)
+                        };
+                    }
+                    if (methodId === "bar_model") {
+                        return {
+                            equation: "75 − 28 = 47",
+                            steps: ["Whole bar = 75", "Known part = 28", "Remaining part = 47"],
+                            svgHtml: svgBarModel("Whole: 75", "Known: 28", "Remaining: 47", 0.38)
+                        };
+                    }
+                    if (methodId === "strike_lines") {
+                        return {
+                            equation: "18 − 7 = 11",
+                            steps: ["Start with 18 lines (10 + 8)", "Cross out 7 lines", "11 lines remain"],
+                            svgHtml: svgBarModel("18 lines", "Crossed out: 7", "Left: 11", 0.39)
+                        };
+                    }
+                    if (methodId === "gap_line") {
+                        return {
+                            equation: "61 − 45 = 16",
+                            steps: ["45 + 5 = 50", "50 + 11 = 61", "Gap = 5 + 11 = 16"],
+                            svgHtml: svgJumpLine(45, [{ delta: 5, to: 50 }, { delta: 11, to: 61 }], 61)
+                        };
+                    }
+                    // unbundle_blocks
+                    return {
+                        equation: "45 − 9 = 36",
+                        steps: ["4 tens and 5 ones", "Unbundle 1 ten → 3 tens and 15 ones", "15 − 9 = 6 → 36"],
+                        svgHtml: svgBarModel("45 unbundled: 30 + 15", "Take 9 from 15", "30 + 6 = 36", 0.45)
+                    };
+                }
+
+                if (cat === "multiplication") {
+                    if (methodId === "area_model") {
+                        return {
+                            equation: "24 × 13 = 312",
+                            steps: ["Split 24 = 20 + 4 and 13 = 10 + 3", "4 boxes: 200, 60, 40, 12", "200 + 60 + 40 + 12 = 312"],
+                            svgHtml: svgAreaModel(20, 4, 10, 3)
+                        };
+                    }
+                    if (methodId === "double_halve") {
+                        return {
+                            equation: "16 × 25 = 400",
+                            steps: ["Halve 16 → 8, Double 25 → 50", "Halve 8 → 4, Double 50 → 100", "4 × 100 = 400"],
+                            svgHtml: svgBarModel("400", "16 × 25 = 8 × 50", "4 × 100 = 400", 0.5)
+                        };
+                    }
+                    if (methodId === "anchor_facts") {
+                        return {
+                            equation: "7 × 8 = 56",
+                            steps: ["Anchor: 5 × 8 = 40", "Extra: 2 × 8 = 16", "40 + 16 = 56"],
+                            svgHtml: svgAreaModel(5, 2, 8, 0)
+                        };
+                    }
+                    if (methodId === "intersecting_lines") {
+                        return {
+                            equation: "3 × 4 = 12",
+                            steps: ["Draw 3 slanted lines going up-right", "Draw 4 slanted lines crossing down-right", "Count 12 intersection dots"],
+                            svgHtml: svgIntersectingLines(3, 4)
+                        };
+                    }
+                    // equal_arrays
+                    return {
+                        equation: "4 × 6 = 24",
+                        steps: ["4 equal groups of 6", "6 + 6 = 12", "12 + 12 = 24"],
+                        svgHtml: svgEqualBoxes(4, "6", "4 × 6 = 24")
+                    };
+                }
+
+                if (cat === "division") {
+                    if (methodId === "chunking") {
+                        return {
+                            equation: "156 ÷ 6 = 26",
+                            steps: ["Take 20 × 6 = 120 (36 left)", "Take 6 × 6 = 36 (0 left)", "20 + 6 = 26"],
+                            svgHtml: svgBarModel("156 ÷ 6", "20 × 6 = 120", "6 × 6 = 36", 0.72)
+                        };
+                    }
+                    if (methodId === "think_mult") {
+                        return {
+                            equation: "84 ÷ 7 = 12",
+                            steps: ["7 × what = 84?", "7 × 10 = 70 (14 left)", "7 × 2 = 14 → 10 + 2 = 12"],
+                            svgHtml: svgAreaModel(10, 2, 7, 0)
+                        };
+                    }
+                    if (methodId === "equal_sharing") {
+                        return {
+                            equation: "$96 ÷ 4 = $24",
+                            steps: ["Put $20 in each of 4 boxes ($80)", "$16 left → $4 more in each", "$20 + $4 = $24 per box"],
+                            svgHtml: svgEqualBoxes(4, "$24", "$96 shared among 4")
+                        };
+                    }
+                    // line_sections
+                    return {
+                        equation: "18 ÷ 3 = 6",
+                        steps: ["Draw 3 equal sections", "Deal 18 tally marks evenly", "6 marks in each section"],
+                        svgHtml: svgEqualBoxes(3, "|||||| (6)", "18 ÷ 3 = 6")
+                    };
+                }
+
+                // decimals_fractions
+                if (methodId === "fraction_bars") {
+                    const parts = state.learnCustom.barParts;
+                    const shaded = Math.min(parts, state.learnCustom.barShaded);
+                    const dec = Number((shaded / parts).toFixed(3));
+                    const pct = Math.round((shaded / parts) * 100);
+                    const customHtml = `
+        ${svgFractionBar(parts, shaded, `${shaded}/${parts}  =  ${dec}  =  ${pct}%`)}
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+          <div>
+            <span style="font-size:12px;color:var(--text-muted);margin-right:6px;">Total parts:</span>
+            ${[2, 4, 5, 8, 10].map(p => `
+              <button class="pill-btn ${parts === p ? "active" : ""}" style="padding:4px 10px;" data-bar-parts="${p}">${p}</button>
+            `).join("")}
+          </div>
+          <div>
+            <span style="font-size:12px;color:var(--text-muted);margin-right:6px;">Shaded:</span>
+            <button class="btn-secondary" style="padding:3px 10px;" data-bar-shade="-1">−</button>
+            <strong style="margin:0 6px;">${shaded}</strong>
+            <button class="btn-secondary" style="padding:3px 10px;" data-bar-shade="1">+</button>
+          </div>
+        </div>
+      `;
+                    return {
+                        equation: `${shaded}/${parts} = ${dec}`,
+                        steps: [`Bar cut into ${parts} equal pieces`, `${shaded} piece(s) shaded`, `Decimal ${dec} (${pct}%)`],
+                        customHtml
+                    };
+                }
+                if (methodId === "landmark_line") {
+                    return {
+                        equation: "0  →  0.4  →  ½ (0.5)  →  ¾ (0.75)  →  1",
+                        steps: ["0.4 is just before halfway (0.5)", "¾ is halfway between 0.5 and 1"],
+                        svgHtml: svgJumpLine(0, [{ delta: "0.4", to: 0.4 }, { delta: "+0.1 (½)", to: 0.5 }, { delta: "+0.25 (¾)", to: 0.75 }, { delta: "+0.25", to: 1 }], 1)
+                    };
+                }
+                if (methodId === "decimal_grid") {
+                    const cnt = state.learnCustom.gridCount;
+                    const dec = (cnt / 100).toFixed(2);
+                    const pct = cnt;
+                    let cells = "";
+                    for (let i = 0; i < 100; i++) {
+                        cells += `<div class="hg-cell ${i < cnt ? "filled" : ""}" data-hg-idx="${i + 1}"></div>`;
+                    }
+                    const customHtml = `
+        <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+          <div class="hundred-grid">${cells}</div>
+          <div>
+            <div style="font-size:24px;font-weight:700;color:var(--accent);">${dec}</div>
+            <div style="font-size:14px;color:var(--text-muted);margin:4px 0 10px;">${cnt}/100 squares = ${pct}%</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${[10, 25, 35, 50, 75].map(v => `
+                <button class="pill-btn ${cnt === v ? "active" : ""}" style="padding:4px 10px;" data-hg-preset="${v}">${(v / 100).toFixed(2)}</button>
+              `).join("")}
+            </div>
+            <div style="font-size:12px;color:var(--text-soft);margin-top:8px;">Click any square on the grid to shade up to that point.</div>
+          </div>
+        </div>
+      `;
+                    return {
+                        equation: `${cnt}/100 = ${dec} = ${pct}%`,
+                        steps: ["1 full row = 10 squares = 0.1", "1 single square = 0.01", `${cnt} squares = ${dec}`],
+                        customHtml
+                    };
+                }
+                if (methodId === "equiv_split") {
+                    const mult = state.learnCustom.splitMult;
+                    const customHtml = `
+        ${svgFractionBar(2 * mult, 1 * mult, `1/2  =  ${mult}/${2 * mult}`)}
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+          <span style="font-size:12.5px;color:var(--text-muted);">Split each half into:</span>
+          ${[1, 2, 3, 4, 5].map(m => `
+            <button class="pill-btn ${mult === m ? "active" : ""}" style="padding:4px 10px;" data-split-mult="${m}">${m} piece${m > 1 ? "s" : ""}</button>
+          `).join("")}
+        </div>
+      `;
+                    return {
+                        equation: `1/2 = ${mult}/${2 * mult}`,
+                        steps: ["Start with 1/2 shaded", `Split each piece into ${mult}`, `Same shaded length: ${mult}/${2 * mult}`],
+                        customHtml
+                    };
+                }
+                if (methodId === "money_anchor") {
+                    return {
+                        equation: "$0.25 = ¼   |   $0.50 = ½   |   $0.75 = ¾",
+                        steps: ["4 quarters make $1.00", "25 cents = 0.25 = ¼", "50 cm = 0.5 m = ½ m"],
+                        svgHtml: svgEqualBoxes(4, "$0.25 (¼)", "$1.00 = 4 quarters")
+                    };
+                }
+                if (methodId === "p6_bar_share") {
+                    return {
+                        equation: "3/5 shaded  =  0.6  =  60%  |  Ratio 3 : 2",
+                        steps: ["Whole bar = 5 equal parts (100%)", "3 shaded parts = 3/5 = 60%", "2 unshaded parts = 2/5 = 40% (Ratio 3 : 2)"],
+                        svgHtml: svgBarModel("Whole: 5 parts (100%)", "3 parts = 3/5 = 60%", "2 parts = 2/5 = 40%", 0.6)
+                    };
+                }
+                // fraction_of_set
+                return {
+                    equation: "2/3 of 12 = 8",
+                    steps: ["Split 12 into 3 equal boxes (4 each)", "Take 2 boxes: 4 + 4 = 8"],
+                    svgHtml: svgEqualBoxes(3, "4", "12 split into 3 boxes → take 2 = 8")
+                };
+            }
+
+            /* =========================================================
+               6. RENDERERS FOR EACH SECTION
+            ========================================================= */
+            function renderSidebar() {
+                const nav = document.getElementById("sidebar-nav");
+                const sections = [
+                    { id: "learning", label: "Learning", icon: "◈", children: CATEGORIES },
+                    { id: "practice", label: "Practice", icon: "✎", children: QUIZ_TYPES },
+                    { id: "quizzes", label: "Quizzes", icon: "☑", children: QUIZ_TYPES },
+                    { id: "results", label: "Results", icon: "◔", children: null }
+                ];
+
+                nav.innerHTML = sections.map(sec => {
+                    const isSectionActive = state.section === sec.id;
+                    const isOpen = !!state.openMenus[sec.id];
+                    if (!sec.children) {
+                        return `
+          <div class="nav-group">
+            <button class="nav-section-btn ${isSectionActive ? "active" : ""}" data-nav-section="${sec.id}" type="button">
+              <span class="nav-section-left"><span>${sec.icon}</span><span>${sec.label}</span></span>
+            </button>
+          </div>
+        `;
+                    }
+                    return `
+        <div class="nav-group ${isOpen ? "open" : ""}">
+          <button class="nav-section-btn ${isSectionActive ? "active" : ""}" data-nav-toggle="${sec.id}" type="button">
+            <span class="nav-section-left"><span>${sec.icon}</span><span>${sec.label}</span></span>
+            <span class="nav-chevron">▶</span>
+          </button>
+          <div class="nav-sublist">
+            ${sec.children.map(ch => {
+                        const active = isSectionActive && state.subTopic === ch.id;
+                        return `
+                <button class="nav-sub-btn ${active ? "active" : ""}" data-nav-sec="${sec.id}" data-nav-sub="${ch.id}" type="button">
+                  <span>${ch.icon}</span><span>${ch.label}</span>
+                </button>
+              `;
+                    }).join("")}
+          </div>
+        </div>
+      `;
+                }).join("");
+            }
+
+            function renderHeader() {
+                const secLabels = { learning: "Learning", practice: "Practice", quizzes: "Quizzes", results: "Results" };
+                document.getElementById("page-kicker").textContent = secLabels[state.section] || "";
+
+                if (state.section === "results") {
+                    document.getElementById("page-title").textContent = "Progress Overview";
+                } else {
+                    const found = QUIZ_TYPES.find(c => c.id === state.subTopic);
+                    document.getElementById("page-title").textContent = found ? found.label : "Places";
+                }
+
+                document.querySelectorAll(".level-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.level === state.level);
+                });
+
+                const themeLabel = document.getElementById("theme-label");
+                themeLabel.textContent = state.theme === "dark" ? "☾ Dark Slate" : "☀ Light Studio";
+            }
+
+            /* --- LEARNING VIEW --- */
+            function renderLearning() {
+                const cat = state.subTopic === "mixed" ? "places" : state.subTopic;
+                const methods = LEARNING_METHODS[cat] || LEARNING_METHODS.places;
+                if (state.learnMethodIdx >= methods.length) state.learnMethodIdx = 0;
+                const activeMethod = methods[state.learnMethodIdx];
+                const demo = getLearningDemo(cat, activeMethod.id, state.level);
+                const maxStep = demo.steps.length - 1;
+                if (state.learnStep > maxStep) state.learnStep = maxStep;
+
+                const spokenSummary = `${activeMethod.name}. ${activeMethod.cue}. Example: ${demo.equation}. ${demo.steps[state.learnStep] || ""}`;
+
+                return `
+      <div class="pill-row">
+        ${methods.map((m, idx) => `
+          <button class="pill-btn ${idx === state.learnMethodIdx ? "active" : ""}" data-learn-method="${idx}" type="button">
+            <span>${m.icon}</span><span>${m.name}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <span>${activeMethod.icon}</span>
+              <span>${activeMethod.name}</span>
+              <span class="badge accent">${state.level.toUpperCase()}</span>
+            </div>
+            <div style="font-size:13.5px;color:var(--text-muted);margin-top:4px;">${activeMethod.cue}</div>
+          </div>
+          <button class="speak-btn" data-speak="${escapeAttr(spokenSummary)}" type="button">
+            🔊 <span>Listen</span>
+          </button>
+        </div>
+
+        <div style="font-size:21px;font-weight:700;padding:10px 14px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:space-between;">
+          <span>${demo.equation}</span>
+          <button class="speak-btn" data-speak="${escapeAttr(demo.equation)}" type="button">🔊</button>
+        </div>
+
+        <div class="visual-stage">
+          ${demo.customHtml ? demo.customHtml : demo.svgHtml}
+        </div>
+
+        <div class="step-strip">
+          ${demo.steps.map((st, idx) => {
+                    const cls = idx === state.learnStep ? "current" : idx < state.learnStep ? "done" : "";
+                    return `
+              <button class="step-chip ${cls}" data-learn-step="${idx}" type="button">
+                <span>${idx + 1}.</span>
+                <span>${st}</span>
+              </button>
+            `;
+                }).join("")}
+        </div>
+
+        <div class="controls-row">
+          <div style="display:flex;gap:8px;">
+            <button class="btn-secondary" id="learn-reset-btn" type="button">↺ Reset</button>
+            <button class="btn-primary" id="learn-next-btn" type="button">▶ Next Step (${state.learnStep + 1}/${demo.steps.length})</button>
+          </div>
+          <button class="btn-secondary" id="learn-to-practice-btn" type="button">✎ Practice This Topic →</button>
+        </div>
+      </div>
+    `;
+            }
+
+            /* --- PRACTICE VIEW (SIDE-BY-SIDE EXAMPLE) --- */
+            function ensurePracticeProblem() {
+                if (!state.practiceProblem ||
+                    state.practiceProblem.reqCategory !== state.subTopic ||
+                    state.practiceProblem.level !== state.level) {
+                    const p = generateProblem(state.subTopic, state.level);
+                    p.reqCategory = state.subTopic;
+                    p.example = generateSimilarExample(p);
+                    state.practiceProblem = p;
+                    state.practiceUserAns = "";
+                    state.practiceStatus = null;
+                    state.practiceShowHint = false;
+                }
+            }
+
+            function renderPractice() {
+                ensurePracticeProblem();
+                const p = state.practiceProblem;
+                const ex = p.example;
+
+                return `
+      <div class="practice-grid">
+        <!-- Left: Active Question -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>✎ Your Question</span>
+              <span class="badge accent">${state.level.toUpperCase()}</span>
+            </div>
+            <button class="speak-btn" data-speak="${escapeAttr(p.spoken)}" type="button">🔊 <span>Read</span></button>
+          </div>
+
+          <div class="problem-display">
+            <span>${p.prompt}</span>
+          </div>
+
+          <div class="answer-row">
+            <input class="answer-input" id="practice-input" type="text" placeholder="Answer..." value="${escapeAttr(state.practiceUserAns)}" autocomplete="off" />
+            <button class="btn-primary" id="practice-check-btn" type="button">✓ Check</button>
+            <button class="btn-secondary" id="practice-hint-btn" type="button">💡 Hint</button>
+            <button class="btn-secondary" id="practice-next-btn" type="button">↻ New</button>
+          </div>
+
+          ${state.practiceShowHint ? `
+            <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--blue-soft);border:1px solid var(--blue);font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span>💡 ${p.hint}</span>
+              <button class="speak-btn" data-speak="${escapeAttr(p.hint)}" type="button">🔊</button>
+            </div>
+          ` : ""}
+
+          ${state.practiceStatus === "ok" ? `
+            <div class="feedback-box ok">
+              <span>✓ Spot on! ${formatSolvedPrompt(p.prompt, p.answer)}</span>
+              <button class="btn-primary" id="practice-next-btn-2" type="button">Next →</button>
+            </div>
+          ` : ""}
+
+          ${state.practiceStatus === "retry" ? `
+            <div class="feedback-box retry">
+              <span>Not quite yet — check the Similar Example beside this and try again.</span>
+              <button class="speak-btn" data-speak="Not quite yet. Check the similar example beside this and try again." type="button">🔊</button>
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- Right: Side-by-Side Visual Example -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>👁 Similar Example</span>
+              <span class="badge">${ex.methodName}</span>
+            </div>
+            <button class="speak-btn" data-speak="${escapeAttr("Similar example: " + formatSolvedPrompt(ex.prompt, ex.answer) + ". " + ex.steps.join(". "))}" type="button">
+              🔊 <span>Listen</span>
+            </button>
+          </div>
+
+          <div style="font-size:18px;font-weight:700;padding:10px 14px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;">
+            ${formatSolvedPrompt(ex.prompt, ex.answer, true)}
+          </div>
+
+          <div class="visual-stage" style="min-height:165px;">
+            ${ex.visualSvg}
+          </div>
+
+          <div class="step-strip">
+            ${ex.steps.map((s, i) => `
+              <div class="step-chip done"><span>${i + 1}.</span><span>${s}</span></div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+            }
+
+            /* --- QUIZZES VIEW --- */
+            function renderQuizzes() {
+                // If taking an active quiz, render focused quiz runner
+                if (state.activeQuiz) {
+                    const qz = state.activeQuiz;
+                    const idx = qz.currentIndex;
+                    const q = qz.questions[idx];
+                    const answeredCount = qz.questions.filter(item => item.userAnswer !== "").length;
+
+                    return `
+        <div class="card" style="max-width:760px;margin:0 auto;">
+          <div class="card-header">
+            <div class="card-title">
+              <span>☑ ${getCategoryLabel(qz.type)} Quiz</span>
+              <span class="badge accent">${qz.level.toUpperCase()}</span>
+              <span class="badge">Question ${idx + 1} of ${qz.questions.length}</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="speak-btn" data-speak="${escapeAttr(q.spoken)}" type="button">🔊 <span>Read</span></button>
+              <button class="btn-secondary" id="quiz-save-exit-btn" type="button">⏸ Save &amp; Exit</button>
+            </div>
+          </div>
+
+          <div class="meter-track" style="margin-bottom:16px;">
+            <div class="meter-fill" style="width:${Math.round(((idx + 1) / qz.questions.length) * 100)}%"></div>
+          </div>
+
+          <div class="problem-display">
+            <span>${q.prompt}</span>
+          </div>
+
+          <div class="answer-row">
+            <input class="answer-input" id="quiz-answer-input" type="text" placeholder="Your answer..." value="${escapeAttr(q.userAnswer)}" autocomplete="off" />
+            ${idx > 0 ? `<button class="btn-secondary" id="quiz-prev-btn" type="button">← Back</button>` : ""}
+            ${idx < qz.questions.length - 1
+                            ? `<button class="btn-primary" id="quiz-next-btn" type="button">Next →</button>`
+                            : `<button class="btn-primary" id="quiz-finish-btn" type="button">✓ Finish Quiz (${answeredCount}/${qz.questions.length})</button>`}
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            ${qz.questions.map((item, i) => `
+              <button class="pill-btn ${i === idx ? "active" : ""}" style="padding:4px 10px;" data-quiz-jump="${i}" type="button">
+                ${i + 1}${item.userAnswer !== "" ? " ✓" : ""}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+                }
+
+                // Default Quizzes Hub: Generator + Incomplete + Completed
+                const catFilter = state.subTopic;
+                const filteredCompleted = state.completedQuizzes.filter(q =>
+                    (catFilter === "mixed" || q.type === catFilter)
+                );
+                const filteredIncomplete = state.incompleteQuizzes.filter(q =>
+                    (catFilter === "mixed" || q.type === catFilter)
+                );
+
+                return `
+      <div class="quiz-top-grid">
+        <!-- Small Dedicated Quiz Generator -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">＋ New Quiz</div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label"># of Questions</label>
+            <div style="display:flex;gap:6px;">
+              ${[5, 8, 10].map(n => `
+                <button class="pill-btn ${state.quizGenCount === n ? "active" : ""}" style="flex:1;justify-content:center;" data-qgen-count="${n}" type="button">${n}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Skill Level</label>
+            <div style="display:flex;gap:6px;">
+              ${LEVELS.map(lv => `
+                <button class="pill-btn ${state.quizGenLevel === lv.id ? "active" : ""}" style="flex:1;justify-content:center;" data-qgen-level="${lv.id}" type="button">${lv.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="qgen-type-select">Type of Quiz</label>
+            <select class="select-control" id="qgen-type-select">
+              ${QUIZ_TYPES.map(qt => `
+                <option value="${qt.id}" ${state.quizGenType === qt.id ? "selected" : ""}>${qt.label}</option>
+              `).join("")}
+            </select>
+          </div>
+
+          <button class="btn-primary" id="start-new-quiz-btn" style="width:100%;justify-content:center;margin-top:6px;" type="button">
+            ▶ Start Quiz
+          </button>
+        </div>
+
+        <!-- Incomplete Quizzes -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⏸ Incomplete Quizzes (${filteredIncomplete.length})</div>
+          </div>
+          ${filteredIncomplete.length === 0
+                        ? `<div style="color:var(--text-soft);font-size:13.5px;padding:12px 0;">No unfinished quizzes. Start a new one anytime.</div>`
+                        : filteredIncomplete.map(qz => {
+                            const done = qz.questions.filter(x => x.userAnswer !== "").length;
+                            return `
+                  <div class="quiz-item-row">
+                    <div>
+                      <strong>${getCategoryLabel(qz.type)}</strong>
+                      <span class="badge accent" style="margin-left:6px;">${qz.level.toUpperCase()}</span>
+                      <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+                        ${done} of ${qz.questions.length} answered · Saved ${formatDateShort(qz.updatedAt)}
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn-primary" data-resume-quiz="${qz.id}" type="button">▶ Resume</button>
+                      <button class="btn-secondary" data-delete-inc="${qz.id}" type="button" title="Remove">✕</button>
+                    </div>
+                  </div>
+                `;
+                        }).join("")}
+        </div>
+      </div>
+
+      <!-- Completed Quizzes List with Correct Answers -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✓ Completed Quizzes (${filteredCompleted.length})</div>
+          <span style="font-size:12.5px;color:var(--text-muted);">Click any quiz to inspect questions &amp; correct answers</span>
+        </div>
+
+        ${filteredCompleted.length === 0
+                        ? `<div style="color:var(--text-soft);font-size:13.5px;padding:12px 0;">No completed quizzes for this filter yet.</div>`
+                        : filteredCompleted.map(qz => {
+                            const isExpanded = state.expandedQuizId === qz.id;
+                            return `
+                <div style="margin-bottom:10px;">
+                  <div class="quiz-item-row" style="margin-bottom:0;">
+                    <div>
+                      <strong>${getCategoryLabel(qz.type)}</strong>
+                      <span class="badge accent" style="margin-left:6px;">${qz.level.toUpperCase()}</span>
+                      <span class="badge ${qz.scorePct >= 70 ? "success" : "warn"}" style="margin-left:6px;">${qz.correctCount}/${qz.questions.length} (${qz.scorePct}%)</span>
+                      <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${formatDateShort(qz.completedAt)}</div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button class="btn-secondary" data-toggle-expand="${qz.id}" type="button">
+                        ${isExpanded ? "▲ Hide Answers" : "▼ View Answers"}
+                      </button>
+                      <button class="btn-secondary" data-open-res-review="${qz.id}" type="button">
+                        ◔ Full Review
+                      </button>
+                    </div>
+                  </div>
+                  ${isExpanded ? renderQuizBreakdownHtml(qz, false) : ""}
+                </div>
+              `;
+                        }).join("")}
+      </div>
+    `;
+            }
+
+            /* --- RESULTS OVERVIEW DASHBOARD --- */
+            function getPeriodsForTimeframe(tf, quizzes) {
+                if (tf === "per_quiz") {
+                    return quizzes.map(q => ({
+                        key: q.id,
+                        label: `${getCategoryLabel(q.type)} · ${formatDateShort(q.completedAt)}`,
+                        quizzes: [q]
+                    }));
+                }
+                const groups = new Map();
+                quizzes.forEach(q => {
+                    const d = new Date(q.completedAt);
+                    let key = "", label = "";
+                    if (tf === "per_day") {
+                        key = d.toISOString().slice(0, 10);
+                        label = d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+                    } else if (tf === "per_week") {
+                        const day = d.getDay();
+                        const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+                        const mon = new Date(d.getFullYear(), d.getMonth(), diff);
+                        key = mon.toISOString().slice(0, 10);
+                        label = `Week of ${mon.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+                    } else if (tf === "per_month") {
+                        key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+                        label = d.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+                    }
+                    if (!groups.has(key)) groups.set(key, { key, label, quizzes: [] });
+                    groups.get(key).quizzes.push(q);
+                });
+                return Array.from(groups.values());
+            }
+
+            function renderResults() {
+                // 1. Filter completed quizzes by level first
+                const levelFiltered = state.completedQuizzes.filter(q =>
+                    state.resLevel === "all" || q.level === state.resLevel
+                );
+
+                // 2. Apply timeframe slice
+                let activeQuizzes = levelFiltered;
+                let pickerHtml = "";
+
+                if (state.resTimeframe !== "overall") {
+                    const periods = getPeriodsForTimeframe(state.resTimeframe, levelFiltered);
+                    if (periods.length === 0) {
+                        activeQuizzes = [];
+                        pickerHtml = `<div class="period-picker"><span class="period-label">No records</span></div>`;
+                    } else {
+                        if (state.resPeriodIndex >= periods.length) state.resPeriodIndex = 0;
+                        if (state.resPeriodIndex < 0) state.resPeriodIndex = periods.length - 1;
+                        const currentPeriod = periods[state.resPeriodIndex];
+                        activeQuizzes = currentPeriod.quizzes;
+
+                        if (state.resTimeframe === "per_quiz") {
+                            pickerHtml = `
+            <select class="select-control" id="res-quiz-select" style="width:auto;min-width:220px;">
+              ${periods.map((p, idx) => `
+                <option value="${idx}" ${idx === state.resPeriodIndex ? "selected" : ""}>${p.label} (${p.quizzes[0].scorePct}%)</option>
+              `).join("")}
+            </select>
+          `;
+                        } else {
+                            pickerHtml = `
+            <div class="period-picker">
+              <button class="btn-secondary" style="padding:4px 9px;" id="res-period-next" type="button" title="Older">◀</button>
+              <span class="period-label">${currentPeriod.label}</span>
+              <button class="btn-secondary" style="padding:4px 9px;" id="res-period-prev" type="button" title="Newer">▶</button>
+            </div>
+          `;
+                        }
+                    }
+                }
+
+                // 3. Compute category progress meters from question-level results inside activeQuizzes
+                const catStats = {};
+                CATEGORIES.forEach(c => { catStats[c.id] = { correct: 0, total: 0 }; });
+
+                activeQuizzes.forEach(qz => {
+                    qz.questions.forEach(q => {
+                        if (catStats[q.category]) {
+                            catStats[q.category].total += 1;
+                            if (q.isCorrect) catStats[q.category].correct += 1;
+                        }
+                    });
+                });
+
+                const visibleCats = state.resCategory === "all"
+                    ? CATEGORIES
+                    : CATEGORIES.filter(c => c.id === state.resCategory);
+
+                let totalCorrect = 0, totalQuestions = 0;
+                visibleCats.forEach(c => {
+                    totalCorrect += catStats[c.id].correct;
+                    totalQuestions += catStats[c.id].total;
+                });
+                const overallPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : null;
+
+                // Review modal/panel if a completed quiz is selected
+                const reviewQuiz = state.resReviewQuizId
+                    ? state.completedQuizzes.find(q => q.id === state.resReviewQuizId)
+                    : null;
+
+                return `
+      <!-- Filters Bar -->
+      <div class="filters-bar">
+        <select class="select-control" id="res-timeframe-select" style="width:auto;">
+          <option value="overall" ${state.resTimeframe === "overall" ? "selected" : ""}>Overall Average</option>
+          <option value="per_quiz" ${state.resTimeframe === "per_quiz" ? "selected" : ""}>Per Quiz</option>
+          <option value="per_day" ${state.resTimeframe === "per_day" ? "selected" : ""}>Per Day</option>
+          <option value="per_week" ${state.resTimeframe === "per_week" ? "selected" : ""}>Per Week</option>
+          <option value="per_month" ${state.resTimeframe === "per_month" ? "selected" : ""}>Per Month</option>
+        </select>
+
+        ${pickerHtml}
+
+        <select class="select-control" id="res-category-select" style="width:auto;">
+          <option value="all" ${state.resCategory === "all" ? "selected" : ""}>All Math Types</option>
+          ${CATEGORIES.map(c => `<option value="${c.id}" ${state.resCategory === c.id ? "selected" : ""}>${c.label}</option>`).join("")}
+        </select>
+
+        <select class="select-control" id="res-level-select" style="width:auto;">
+          <option value="all" ${state.resLevel === "all" ? "selected" : ""}>All Levels</option>
+          ${LEVELS.map(l => `<option value="${l.id}" ${state.resLevel === l.id ? "selected" : ""}>${l.label}</option>`).join("")}
+        </select>
+
+        <button class="speak-btn" style="margin-left:auto;" data-speak="${escapeAttr(overallPct !== null ? `Total progress is ${overallPct} percent across ${activeQuizzes.length} quizzes.` : "No quizzes recorded yet for this selection.")}" type="button">
+          🔊 <span>Summary</span>
+        </button>
+      </div>
+
+      <!-- Total Progress Meter -->
+      <div class="card">
+        <div class="meter-top">
+          <div>
+            <div class="card-title">Total Progress</div>
+            <div style="font-size:12.5px;color:var(--text-muted);">
+              ${activeQuizzes.length} quiz${activeQuizzes.length === 1 ? "" : "zes"} · ${totalCorrect}/${totalQuestions} questions right
+            </div>
+          </div>
+          <div class="meter-pct">${overallPct !== null ? overallPct + "%" : "—"}</div>
+        </div>
+        <div class="meter-track" style="height:14px;">
+          <div class="meter-fill" style="width:${overallPct || 0}%"></div>
+        </div>
+      </div>
+
+      <!-- 6 Math Type Progress Meters -->
+      <div class="meters-grid">
+        ${visibleCats.map(c => {
+                    const st = catStats[c.id];
+                    const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : null;
+                    return `
+            <div class="meter-card">
+              <div class="meter-top">
+                <div style="font-weight:650;font-size:14.5px;">${c.icon} ${c.label}</div>
+                <div class="meter-pct" style="font-size:17px;">${pct !== null ? pct + "%" : "—"}</div>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width:${pct || 0}%"></div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+                ${st.total > 0 ? `${st.correct} of ${st.total} correct` : "No questions yet"}
+              </div>
+            </div>
+          `;
+                }).join("")}
+      </div>
+
+      <!-- Selected Quiz Clean Review Breakdown + Retry Similar -->
+      ${reviewQuiz ? `
+        <div class="card" style="margin-bottom:22px;border-color:var(--accent);">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📋 Review: ${getCategoryLabel(reviewQuiz.type)}</span>
+              <span class="badge accent">${reviewQuiz.level.toUpperCase()}</span>
+              <span class="badge ${reviewQuiz.scorePct >= 70 ? "success" : "warn"}">${reviewQuiz.correctCount}/${reviewQuiz.questions.length} (${reviewQuiz.scorePct}%)</span>
+            </div>
+            <button class="btn-secondary" id="close-res-review-btn" type="button">✕ Close Review</button>
+          </div>
+          ${renderQuizBreakdownHtml(reviewQuiz, true)}
+        </div>
+      ` : ""}
+
+      <!-- Completed Quizzes History Access -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Completed Quizzes History (${levelFiltered.length})</div>
+        </div>
+        ${levelFiltered.length === 0
+                        ? `<div style="color:var(--text-soft);font-size:13.5px;padding:10px 0;">Complete a quiz in the Quizzes tab to see your full history and progress meters here.</div>`
+                        : levelFiltered.map(qz => `
+              <div class="quiz-item-row">
+                <div>
+                  <strong>${getCategoryLabel(qz.type)}</strong>
+                  <span class="badge accent" style="margin-left:6px;">${qz.level.toUpperCase()}</span>
+                  <span class="badge ${qz.scorePct >= 70 ? "success" : "warn"}" style="margin-left:6px;">${qz.correctCount}/${qz.questions.length} (${qz.scorePct}%)</span>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${formatDateShort(qz.completedAt)}</div>
+                </div>
+                <button class="btn-primary" data-review-quiz="${qz.id}" type="button">
+                  👁 Review &amp; Retry Similar
+                </button>
+              </div>
+            `).join("")}
+      </div>
+    `;
+            }
+
+            function renderQuizBreakdownHtml(qz, allowRetrySimilar) {
+                return `
+      <div style="margin-top:12px;">
+        ${qz.questions.map((q, idx) => {
+                    const retryKey = `${qz.id}_${idx}`;
+                    const sim = state.retrySimilarState[retryKey];
+                    return `
+            <div class="review-q-card ${q.isCorrect ? "right" : "wrong"}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <strong>Q${idx + 1}. ${q.prompt}</strong>
+                  <span class="badge" style="margin-left:6px;">${getCategoryLabel(q.category)}</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="speak-btn" data-speak="${escapeAttr(q.spoken + ". Correct answer is " + q.answer)}" type="button">🔊</button>
+                  ${allowRetrySimilar ? `
+                    <button class="btn-secondary" style="padding:5px 10px;font-size:12.5px;" data-retry-similar="${retryKey}" data-qz-id="${qz.id}" data-q-idx="${idx}" type="button">
+                      ↻ Retry Similar
+                    </button>
+                  ` : ""}
+                </div>
+              </div>
+
+              <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;">
+                <span>Your answer: <strong>${q.userAnswer === "" ? "(blank)" : q.userAnswer}</strong> ${q.isCorrect ? "✓" : "✕"}</span>
+                <span style="color:var(--success);">Correct answer: <strong>${q.answer}</strong></span>
+              </div>
+
+              ${!q.isCorrect ? `
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+                  <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Visual Breakdown (${q.methodName}):</div>
+                  <div class="visual-stage" style="min-height:120px;margin:6px 0;">${q.visualSvg}</div>
+                  <div class="step-strip">
+                    ${q.steps.map((s, si) => `<div class="step-chip done">${si + 1}. ${s}</div>`).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              ${sim ? `
+                <div class="similar-inline-box">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                    <strong style="font-size:14px;">Similar Question: ${sim.question.prompt}</strong>
+                    <button class="speak-btn" data-speak="${escapeAttr(sim.question.spoken)}" type="button">🔊</button>
+                  </div>
+                  <div class="answer-row" style="margin-top:6px;">
+                    <input class="answer-input" style="padding:6px 10px;font-size:15px;width:140px;" data-sim-input="${retryKey}" value="${escapeAttr(sim.userAns)}" placeholder="Answer..." />
+                    <button class="btn-primary" style="padding:6px 12px;" data-sim-check="${retryKey}" type="button">Check</button>
+                    <button class="btn-secondary" style="padding:6px 10px;" data-sim-new="${retryKey}" data-qz-id="${qz.id}" data-q-idx="${idx}" type="button">↻ Another</button>
+                  </div>
+                  ${sim.status === "ok" ? `<div style="margin-top:8px;color:var(--success);font-weight:600;font-size:13.5px;">✓ Nice job! ${formatSolvedPrompt(sim.question.prompt, sim.question.answer)}</div>` : ""}
+                  ${sim.status === "retry" ? `<div style="margin-top:8px;color:var(--warn);font-weight:600;font-size:13.5px;">Try again — hint: ${sim.question.hint}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+          `;
+                }).join("")}
+      </div>
+    `;
+            }
+
+            /* =========================================================
+               7. UTILITIES & MAIN RENDER LOOP
+            ========================================================= */
+            function getCategoryLabel(id) {
+                const f = QUIZ_TYPES.find(x => x.id === id);
+                return f ? f.label : id;
+            }
+
+            function formatDateShort(iso) {
+                if (!iso) return "";
+                const d = new Date(iso);
+                return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+            }
+
+            function escapeAttr(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+            }
+
+            /** Format a solved prompt without clobbering prose `?` marks. */
+            function formatSolvedPrompt(prompt, answer, highlight = false) {
+                const ansHtml = highlight ? `<span style="color:var(--accent)">${answer}</span>` : String(answer);
+                if (/=\s*\?$/.test(prompt)) {
+                    return prompt.replace(/=\s*\?$/, `= ${ansHtml}`);
+                }
+                return `${prompt} → ${ansHtml}`;
+            }
+
+            function render() {
+                document.documentElement.setAttribute("data-theme", state.theme);
+                renderSidebar();
+                renderHeader();
+
+                const container = document.getElementById("app-content");
+                if (state.section === "learning") container.innerHTML = renderLearning();
+                else if (state.section === "practice") container.innerHTML = renderPractice();
+                else if (state.section === "quizzes") container.innerHTML = renderQuizzes();
+                else container.innerHTML = renderResults();
+            }
+
+            /* =========================================================
+               8. EVENT DELEGATION
+            ========================================================= */
+            document.addEventListener("click", (e) => {
+                const target = e.target.closest("button, [data-hg-idx]");
+                if (!target) return;
+
+                // Theme toggle
+                if (target.id === "theme-toggle-btn") {
+                    state.theme = state.theme === "light" ? "dark" : "light";
+                    saveStorage();
+                    render();
+                    return;
+                }
+
+                // Mobile sidebar toggle
+                if (target.id === "mobile-menu-btn") {
+                    document.getElementById("sidebar").classList.toggle("open");
+                    return;
+                }
+
+                // Sidebar section toggles
+                if (target.dataset.navToggle) {
+                    const sec = target.dataset.navToggle;
+                    state.openMenus[sec] = !state.openMenus[sec];
+                    state.section = sec;
+                    if (sec === "learning" && state.subTopic === "mixed") state.subTopic = "places";
+                    if (sec === "quizzes") state.activeQuiz = null;
+                    render();
+                    return;
+                }
+
+                if (target.dataset.navSection) {
+                    state.section = target.dataset.navSection;
+                    document.getElementById("sidebar").classList.remove("open");
+                    render();
+                    return;
+                }
+
+                if (target.dataset.navSec && target.dataset.navSub) {
+                    state.section = target.dataset.navSec;
+                    state.subTopic = target.dataset.navSub;
+                    state.learnMethodIdx = 0;
+                    state.learnStep = 0;
+                    if (state.section === "quizzes") {
+                        state.quizGenType = state.subTopic;
+                        state.activeQuiz = null;
+                    }
+                    document.getElementById("sidebar").classList.remove("open");
+                    render();
+                    return;
+                }
+
+                // Level selector
+                if (target.dataset.level) {
+                    state.level = target.dataset.level;
+                    state.quizGenLevel = state.level;
+                    state.learnStep = 0;
+                    saveStorage();
+                    render();
+                    return;
+                }
+
+                // Read-aloud buttons
+                if (target.id === "header-speak-btn") {
+                    const title = document.getElementById("page-title").textContent;
+                    const kicker = document.getElementById("page-kicker").textContent;
+                    speakText(`${kicker}: ${title}, ${state.level} level`, target);
+                    return;
+                }
+
+                if (target.dataset.speak) {
+                    speakText(target.dataset.speak, target);
+                    return;
+                }
+
+                // Learning interactions
+                if (target.dataset.learnMethod !== undefined) {
+                    state.learnMethodIdx = Number(target.dataset.learnMethod);
+                    state.learnStep = 0;
+                    render();
+                    return;
+                }
+
+                if (target.dataset.learnStep !== undefined) {
+                    state.learnStep = Number(target.dataset.learnStep);
+                    render();
+                    return;
+                }
+
+                if (target.id === "learn-reset-btn") {
+                    state.learnStep = 0;
+                    render();
+                    return;
+                }
+
+                if (target.id === "learn-next-btn") {
+                    state.learnStep += 1;
+                    render();
+                    return;
+                }
+
+                if (target.id === "learn-to-practice-btn") {
+                    state.section = "practice";
+                    state.openMenus.practice = true;
+                    render();
+                    return;
+                }
+
+                // Place-value interactive columns
+                if (target.dataset.pvAct) {
+                    const idx = Number(target.dataset.pvIdx);
+                    const act = target.dataset.pvAct;
+                    const cols = [...state.learnCustom.pvCols];
+                    if (act === "inc") {
+                        cols[idx] += 1;
+                        for (let i = 3; i > 0; i--) {
+                            if (cols[i] >= 10) {
+                                cols[i] -= 10;
+                                cols[i - 1] += 1;
+                            }
+                        }
+                        if (cols[0] > 9) cols[0] = 9;
+                    } else if (act === "dec" && cols[idx] > 0) {
+                        cols[idx] -= 1;
+                    }
+                    state.learnCustom.pvCols = cols;
+                    render();
+                    return;
+                }
+
+                // Fraction bar interactive
+                if (target.dataset.barParts) {
+                    state.learnCustom.barParts = Number(target.dataset.barParts);
+                    if (state.learnCustom.barShaded > state.learnCustom.barParts) {
+                        state.learnCustom.barShaded = state.learnCustom.barParts;
+                    }
+                    render();
+                    return;
+                }
+
+                if (target.dataset.barShade) {
+                    const delta = Number(target.dataset.barShade);
+                    const next = Math.max(0, Math.min(state.learnCustom.barParts, state.learnCustom.barShaded + delta));
+                    state.learnCustom.barShaded = next;
+                    render();
+                    return;
+                }
+
+                // 10x10 Decimal grid interactive
+                if (target.dataset.hgIdx) {
+                    state.learnCustom.gridCount = Number(target.dataset.hgIdx);
+                    render();
+                    return;
+                }
+                if (target.dataset.hgPreset) {
+                    state.learnCustom.gridCount = Number(target.dataset.hgPreset);
+                    render();
+                    return;
+                }
+
+                // Equivalent split interactive
+                if (target.dataset.splitMult) {
+                    state.learnCustom.splitMult = Number(target.dataset.splitMult);
+                    render();
+                    return;
+                }
+
+                // Practice interactions
+                if (target.id === "practice-check-btn") {
+                    const inp = document.getElementById("practice-input");
+                    state.practiceUserAns = inp ? inp.value : "";
+                    state.practiceStatus = answersMatch(state.practiceUserAns, state.practiceProblem.answer) ? "ok" : "retry";
+                    render();
+                    return;
+                }
+
+                if (target.id === "practice-hint-btn") {
+                    state.practiceShowHint = !state.practiceShowHint;
+                    render();
+                    return;
+                }
+
+                if (target.id === "practice-next-btn" || target.id === "practice-next-btn-2") {
+                    state.practiceProblem = null;
+                    render();
+                    return;
+                }
+
+                // Quiz Generator & Runner
+                if (target.dataset.qgenCount) {
+                    state.quizGenCount = Number(target.dataset.qgenCount);
+                    render();
+                    return;
+                }
+
+                if (target.dataset.qgenLevel) {
+                    state.quizGenLevel = target.dataset.qgenLevel;
+                    render();
+                    return;
+                }
+
+                if (target.id === "start-new-quiz-btn") {
+                    const count = state.quizGenCount;
+                    const level = state.quizGenLevel;
+                    const type = state.quizGenType;
+                    const questions = Array.from({ length: count }, () => {
+                        const p = generateProblem(type, level);
+                        return { ...p, userAnswer: "", isCorrect: false };
+                    });
+                    state.activeQuiz = {
+                        id: "qz_" + Date.now(),
+                        type,
+                        level,
+                        questions,
+                        currentIndex: 0,
+                        updatedAt: new Date().toISOString()
+                    };
+                    render();
+                    return;
+                }
+
+                if (target.id === "quiz-prev-btn" && state.activeQuiz) {
+                    saveCurrentQuizInput();
+                    state.activeQuiz.currentIndex = Math.max(0, state.activeQuiz.currentIndex - 1);
+                    render();
+                    return;
+                }
+
+                if (target.id === "quiz-next-btn" && state.activeQuiz) {
+                    saveCurrentQuizInput();
+                    state.activeQuiz.currentIndex = Math.min(state.activeQuiz.questions.length - 1, state.activeQuiz.currentIndex + 1);
+                    render();
+                    return;
+                }
+
+                if (target.dataset.quizJump !== undefined && state.activeQuiz) {
+                    saveCurrentQuizInput();
+                    state.activeQuiz.currentIndex = Number(target.dataset.quizJump);
+                    render();
+                    return;
+                }
+
+                if (target.id === "quiz-save-exit-btn" && state.activeQuiz) {
+                    saveCurrentQuizInput();
+                    state.activeQuiz.updatedAt = new Date().toISOString();
+                    const idx = state.incompleteQuizzes.findIndex(q => q.id === state.activeQuiz.id);
+                    if (idx >= 0) state.incompleteQuizzes[idx] = state.activeQuiz;
+                    else state.incompleteQuizzes.unshift(state.activeQuiz);
+                    state.activeQuiz = null;
+                    saveStorage();
+                    render();
+                    return;
+                }
+
+                if (target.id === "quiz-finish-btn" && state.activeQuiz) {
+                    saveCurrentQuizInput();
+                    const qz = state.activeQuiz;
+                    let correctCount = 0;
+                    qz.questions.forEach(q => {
+                        q.isCorrect = answersMatch(q.userAnswer, q.answer);
+                        if (q.isCorrect) correctCount++;
+                    });
+                    const completed = {
+                        id: qz.id,
+                        type: qz.type,
+                        level: qz.level,
+                        questions: qz.questions,
+                        correctCount,
+                        scorePct: Math.round((correctCount / qz.questions.length) * 100),
+                        completedAt: new Date().toISOString()
+                    };
+                    state.completedQuizzes.unshift(completed);
+                    state.incompleteQuizzes = state.incompleteQuizzes.filter(x => x.id !== qz.id);
+                    state.activeQuiz = null;
+                    state.expandedQuizId = completed.id;
+                    saveStorage();
+                    render();
+                    return;
+                }
+
+                if (target.dataset.resumeQuiz) {
+                    const found = state.incompleteQuizzes.find(q => q.id === target.dataset.resumeQuiz);
+                    if (found) {
+                        state.activeQuiz = JSON.parse(JSON.stringify(found));
+                        render();
+                    }
+                    return;
+                }
+
+                if (target.dataset.deleteInc) {
+                    state.incompleteQuizzes = state.incompleteQuizzes.filter(q => q.id !== target.dataset.deleteInc);
+                    saveStorage();
+                    render();
+                    return;
+                }
+
+                if (target.dataset.toggleExpand) {
+                    const id = target.dataset.toggleExpand;
+                    state.expandedQuizId = state.expandedQuizId === id ? null : id;
+                    render();
+                    return;
+                }
+
+                if (target.dataset.openResReview) {
+                    state.section = "results";
+                    state.resReviewQuizId = target.dataset.openResReview;
+                    render();
+                    return;
+                }
+
+                // Results actions
+                if (target.id === "res-period-prev") {
+                    state.resPeriodIndex = Math.max(0, state.resPeriodIndex - 1);
+                    render();
+                    return;
+                }
+                if (target.id === "res-period-next") {
+                    state.resPeriodIndex += 1;
+                    render();
+                    return;
+                }
+
+                if (target.dataset.reviewQuiz) {
+                    state.resReviewQuizId = target.dataset.reviewQuiz;
+                    render();
+                    return;
+                }
+
+                if (target.id === "close-res-review-btn") {
+                    state.resReviewQuizId = null;
+                    render();
+                    return;
+                }
+
+                // Retry Similar Question inside Review
+                if (target.dataset.retrySimilar || target.dataset.simNew) {
+                    const key = target.dataset.retrySimilar || target.dataset.simNew;
+                    const qzId = target.dataset.qzId;
+                    const qIdx = Number(target.dataset.qIdx);
+                    const qz = state.completedQuizzes.find(q => q.id === qzId);
+                    if (qz && qz.questions[qIdx]) {
+                        const simQ = generateSimilarExample(qz.questions[qIdx]);
+                        state.retrySimilarState[key] = { question: simQ, userAns: "", status: null };
+                        render();
+                    }
+                    return;
+                }
+
+                if (target.dataset.simCheck) {
+                    const key = target.dataset.simCheck;
+                    const sim = state.retrySimilarState[key];
+                    const inp = document.querySelector(`[data-sim-input="${key}"]`);
+                    if (sim && inp) {
+                        sim.userAns = inp.value;
+                        sim.status = answersMatch(sim.userAns, sim.question.answer) ? "ok" : "retry";
+                        render();
+                    }
+                    return;
+                }
+            });
+
+            document.addEventListener("change", (e) => {
+                const t = e.target;
+                if (t.id === "qgen-type-select") {
+                    state.quizGenType = t.value;
+                } else if (t.id === "res-timeframe-select") {
+                    state.resTimeframe = t.value;
+                    state.resPeriodIndex = 0;
+                    render();
+                } else if (t.id === "res-quiz-select") {
+                    state.resPeriodIndex = Number(t.value);
+                    render();
+                } else if (t.id === "res-category-select") {
+                    state.resCategory = t.value;
+                    render();
+                } else if (t.id === "res-level-select") {
+                    state.resLevel = t.value;
+                    render();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    if (document.activeElement && document.activeElement.id === "practice-input") {
+                        document.getElementById("practice-check-btn")?.click();
+                    } else if (document.activeElement && document.activeElement.id === "quiz-answer-input") {
+                        const nextBtn = document.getElementById("quiz-next-btn") || document.getElementById("quiz-finish-btn");
+                        nextBtn?.click();
+                    }
+                }
+            });
+
+            function saveCurrentQuizInput() {
+                if (!state.activeQuiz) return;
+                const inp = document.getElementById("quiz-answer-input");
+                if (inp) {
+                    state.activeQuiz.questions[state.activeQuiz.currentIndex].userAnswer = inp.value.trim();
+                }
+            }
+
+            // Initial boot
+            render();
+        })();
+    </script>
+</body>
+
+</html>
