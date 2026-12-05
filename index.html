@@ -1313,14 +1313,8 @@
                 }
 
                 const isMulti = a >= 10 || b >= 10;
-                const w = isMulti ? 560 : 300;
-                const h = isMulti ? 204 : 150;
-                const dxSpan = isMulti ? 150 : 100;
-                const dySpan = isMulti ? 105 : 100;
-                const yTop = isMulti ? 24 : 25;
-                const yBot = yTop + dySpan;
                 const step = isMulti ? 11 : 16;
-                const groupGap = 165;
+                const groupGap = 115;
 
                 function buildOffsets(n) {
                     if (n < 10) {
@@ -1341,6 +1335,12 @@
                     offsA.length ? offsA[offsA.length - 1].off : 0,
                     offsB.length ? offsB[offsB.length - 1].off : 0
                 );
+                const dxSpan = isMulti ? Math.max(180, Math.round(maxOff * 1.48)) : 100;
+                const dySpan = isMulti ? 150 : 100;
+                const w = isMulti ? Math.max(520, dxSpan + maxOff + 100) : 300;
+                const h = isMulti ? 248 : 150;
+                const yTop = isMulti ? 26 : 25;
+                const yBot = yTop + dySpan;
                 const xStart = (w - (dxSpan + maxOff)) / 2;
 
                 const blueLines = offsA.map(item => ({

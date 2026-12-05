@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [2026-12-05]
 
 ### Fixed
-- **Japanese Intersecting Lines (`svgIntersectingLines`):** Fixed inverted vertical dot coordinates by computing exact line-line intersections, added 2-digit × 2-digit support, and widened the diagram with dashed place-value dividing lines and stacked `Hundreds` / `Tens` / `Ones` labels.
+- **Japanese Intersecting Lines (`svgIntersectingLines`):** Fixed inverted vertical dot coordinates by computing exact line-line intersections, added 2-digit × 2-digit support, scaled line span dynamically so all intersections stay strictly inside the line segments, and added dashed place-value dividing lines with stacked `Hundreds` / `Tens` / `Ones` labels.
 - **Multiplication Learning Levels (`getLearningDemo`):** Differentiated examples across `Basics`, `Mid`, and `P6` for all 5 multiplication methods (`Area Model / Grid`, `Doubling & Halving`, `Anchor Facts`, `Japanese Intersecting Lines`, and `Equal Groups / Arrays`).
 
 ### Changed
