@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **Singapore MOE `P1`–`P6` Syllabus Alignment:** Replaced `Basics` / `Mid` / `P6` with 6 grade levels (`P1`–`P6`) in the top bar, Quiz Generator, and Results filter, with automatic `localStorage` migration for legacy saved levels (`basics` → `p2`, `mid` → `p4`).
+- **Grade-by-Grade Problem & Demo Progression:** Realigned all 7 categories (`Places`, `Rounding`, `Addition`, `Subtraction`, `Multiplication`, `Division`, `Decimals & Fractions`) to Singapore MOE grade boundaries, including P1–P4 like/related/unlike fraction `+`/`−` and P5 fraction `×` and `÷`.
+
 ### Added
 - **Rounding Section:** Added `Rounding` as a dedicated category across **Learning**, **Practice**, **Quizzes**, and **Results**, with 4 level-differentiated visual methods (`Nearest-Neighbor Line`, `Halfway Benchmark (5+)`, `Target Place & Peek Right`, `Round to Estimate`) and problem generators for `Basics`, `Mid`, and `P6`.
 - `README.md` with project overview, features, and local usage instructions.

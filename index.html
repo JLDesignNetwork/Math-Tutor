@@ -919,10 +919,13 @@
             </div>
 
             <div class="topbar-right">
-                <div class="level-bar" role="group" aria-label="Learning Level">
-                    <button class="level-btn" data-level="basics" type="button">● Basics</button>
-                    <button class="level-btn" data-level="mid" type="button">●● Mid</button>
-                    <button class="level-btn" data-level="p6" type="button">●●● P6</button>
+                <div class="level-bar" role="group" aria-label="Primary Grade Level">
+                    <button class="level-btn" data-level="p1" type="button">P1</button>
+                    <button class="level-btn" data-level="p2" type="button">P2</button>
+                    <button class="level-btn" data-level="p3" type="button">P3</button>
+                    <button class="level-btn" data-level="p4" type="button">P4</button>
+                    <button class="level-btn" data-level="p5" type="button">P5</button>
+                    <button class="level-btn" data-level="p6" type="button">P6</button>
                 </div>
                 <button class="speak-btn" id="header-speak-btn" type="button" title="Read screen aloud">
                     🔊 <span>Read</span>
@@ -956,8 +959,11 @@
             ];
 
             const LEVELS = [
-                { id: "basics", label: "Basics" },
-                { id: "mid", label: "Mid" },
+                { id: "p1", label: "P1" },
+                { id: "p2", label: "P2" },
+                { id: "p3", label: "P3" },
+                { id: "p4", label: "P4" },
+                { id: "p5", label: "P5" },
                 { id: "p6", label: "P6" }
             ];
 
@@ -1020,14 +1026,31 @@
             ========================================================= */
             const STORAGE_KEY = "math_studio_v1";
 
+            function migrateLevel(lv) {
+                if (lv === "basics") return "p2";
+                if (lv === "mid") return "p4";
+                if (LEVELS.some(l => l.id === lv)) return lv;
+                return "p1";
+            }
+
             function loadStorage() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
-                    if (raw) return JSON.parse(raw);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        parsed.level = migrateLevel(parsed.level);
+                        if (Array.isArray(parsed.completedQuizzes)) {
+                            parsed.completedQuizzes.forEach(q => { q.level = migrateLevel(q.level); });
+                        }
+                        if (Array.isArray(parsed.incompleteQuizzes)) {
+                            parsed.incompleteQuizzes.forEach(q => { q.level = migrateLevel(q.level); });
+                        }
+                        return parsed;
+                    }
                 } catch (e) { }
                 return {
                     theme: "light",
-                    level: "basics",
+                    level: "p1",
                     completedQuizzes: [],
                     incompleteQuizzes: []
                 };
@@ -1050,7 +1073,7 @@
                 theme: saved.theme || "light",
                 section: "learning", // learning | practice | quizzes | results
                 subTopic: "places",  // category id or 'mixed'
-                level: saved.level || "basics",
+                level: saved.level || "p1",
                 openMenus: { learning: true, practice: false, quizzes: false },
                 // Learning interactive state
                 learnMethodIdx: 0,
@@ -1069,7 +1092,7 @@
                 practiceShowHint: false,
                 // Quizzes state
                 quizGenCount: 5,
-                quizGenLevel: saved.level || "basics",
+                quizGenLevel: saved.level || "p1",
                 quizGenType: "addition",
                 activeQuiz: null,
                 completedQuizzes: Array.isArray(saved.completedQuizzes) ? saved.completedQuizzes : [],
@@ -1415,8 +1438,21 @@
                 if (cat === "places") {
                     const patterns = ["digit_value", "shift_10"];
                     const pat = forcedPattern || pick(patterns);
-                    if (pat === "digit_value") {
-                        if (level === "basics") {
+                    if (pat === "digit_value" || level === "p1") {
+                        if (level === "p1") {
+                            const [t, o] = pickDistinctDigits(2, 1, 9);
+                            const num = t * 10 + o;
+                            return {
+                                category: cat, level, pattern: "digit_value",
+                                methodName: "Expanded Value Bars",
+                                prompt: `In ${num}, what is the value of the digit ${t}?`,
+                                spoken: `In ${num}, what is the value of the digit ${t}?`,
+                                answer: t * 10,
+                                hint: `${t} is in the tens spot (${t} × 10).`,
+                                steps: [`${t} tens = ${t * 10}`, `${o} ones = ${o}`, `${t * 10} + ${o} = ${num}`],
+                                visualSvg: svgBarModel(`${num} = ${t * 10} + ${o}`, `${t * 10}`, `${o}`, 0.65)
+                            };
+                        } else if (level === "p2") {
                             const [h, t, o] = pickDistinctDigits(3, 1, 9);
                             const num = h * 100 + t * 10 + o;
                             return {
@@ -1429,7 +1465,7 @@
                                 steps: [`${h} hundreds = ${h * 100}`, `${t} tens = ${t * 10}`, `${o} ones = ${o}`],
                                 visualSvg: svgBarModel(`${num} = ${h * 100} + ${t * 10} + ${o}`, `${h * 100}`, `${t * 10} + ${o}`, 0.55)
                             };
-                        } else if (level === "mid") {
+                        } else if (level === "p3") {
                             const th = randInt(1, 8);
                             const [h, t, o] = pickDistinctDigits(3, 0, 9, [th]);
                             const num = th * 1000 + h * 100 + t * 10 + o;
@@ -1442,6 +1478,20 @@
                                 hint: `${h} sits in the hundreds column (${h} × 100).`,
                                 steps: [`${th} thousands = ${th * 1000}`, `${h} hundreds = ${h * 100}`, `Remaining = ${t * 10 + o}`],
                                 visualSvg: svgBarModel(`${num}`, `${th * 1000} + ${h * 100}`, `${t * 10 + o}`, 0.65)
+                            };
+                        } else if (level === "p4") {
+                            const tt = randInt(1, 7);
+                            const [th, h, t, o] = pickDistinctDigits(4, 0, 9, [tt]);
+                            const num = tt * 10000 + th * 1000 + h * 100 + t * 10 + o;
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Expanded Value Bars",
+                                prompt: `In ${num.toLocaleString()}, what is the value of the digit ${th}?`,
+                                spoken: `In ${num}, what is the value of the digit ${th}?`,
+                                answer: th * 1000,
+                                hint: `${th} sits in the thousands column (${th} × 1,000).`,
+                                steps: [`${tt} ten-thousands = ${tt * 10000}`, `${th} thousands = ${th * 1000}`, `Remaining = ${h * 100 + t * 10 + o}`],
+                                visualSvg: svgBarModel(`${num.toLocaleString()}`, `${tt * 10000} + ${th * 1000}`, `${h * 100 + t * 10 + o}`, 0.7)
                             };
                         } else {
                             const [o, tn, hn] = pickDistinctDigits(3, 1, 9);
@@ -1459,7 +1509,19 @@
                         }
                     }
                     if (pat === "shift_10") {
-                        if (level === "basics") {
+                        if (level === "p2") {
+                            const n = randInt(2, 9);
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Place-Value Shift (×10 / ÷10)",
+                                prompt: `${n} × 10 = ?`,
+                                spoken: `${n} times 10 equals what?`,
+                                answer: n * 10,
+                                hint: "Multiplying by 10 shifts the digit 1 place left into the tens column.",
+                                steps: [`Start: ${n} ones`, `Shift 1 place left`, `Result: ${n * 10}`],
+                                visualSvg: svgJumpLine(0, [{ delta: "×10", to: n * 10 }], n * 10)
+                            };
+                        } else if (level === "p3") {
                             const n = randInt(12, 89);
                             return {
                                 category: cat, level, pattern: pat,
@@ -1469,12 +1531,13 @@
                                 answer: n * 10,
                                 hint: "Every digit hops 1 place left; 0 fills the ones spot.",
                                 steps: [`Start: ${n}`, `Shift 1 place left`, `Result: ${n * 10}`],
-                                visualSvg: svgJumpLine(0, [{ delta: `×10`, to: n * 10 }], n * 10)
+                                visualSvg: svgJumpLine(0, [{ delta: "×10", to: n * 10 }], n * 10)
                             };
-                        } else if (level === "mid") {
+                        } else if (level === "p4") {
                             const n = randInt(2, 9) * 100 + randInt(1, 9) * 10;
                             return {
                                 category: cat, level, pattern: pat,
+                                methodName: "Place-Value Shift (×10 / ÷10)",
                                 prompt: `${n} ÷ 10 = ?`,
                                 spoken: `${n} divided by 10 equals what?`,
                                 answer: n / 10,
@@ -1482,7 +1545,7 @@
                                 steps: [`Start: ${n}`, `Shift 1 place right`, `Result: ${n / 10}`],
                                 visualSvg: svgBarModel(`${n} ÷ 10`, `${n / 10}`, `1 of 10 parts`, 0.5)
                             };
-                        } else {
+                        } else if (level === "p5") {
                             const whole = randInt(2, 9), dec = randInt(1, 9);
                             const n = Number(`${whole}.${dec}`);
                             const ans = Number((n * 100).toFixed(0));
@@ -1495,6 +1558,20 @@
                                 hint: "Multiplying by 100 hops digits 2 places to the left.",
                                 steps: [`${n} × 10 = ${whole}${dec}`, `× 10 again = ${ans}`],
                                 visualSvg: svgJumpLine(n, [{ delta: "×10", to: whole * 10 + dec }, { delta: "×10", to: ans }], ans)
+                            };
+                        } else {
+                            const whole = randInt(1, 7), d1 = randInt(2, 9), d2 = randInt(1, 9);
+                            const n = Number(`${whole}.${d1}${d2}`);
+                            const ans = Number((n * 1000).toFixed(0));
+                            return {
+                                category: cat, level, pattern: pat,
+                                methodName: "Place-Value Shift (×1000)",
+                                prompt: `${n} × 1,000 = ?`,
+                                spoken: `${n} times 1,000 equals what?`,
+                                answer: ans,
+                                hint: "Multiplying by 1,000 hops digits 3 places left.",
+                                steps: [`${n} × 10 = ${(n * 10).toFixed(1)}`, `× 100 = ${(n * 100).toFixed(0)}`, `× 1,000 = ${ans}`],
+                                visualSvg: svgJumpLine(0, [{ delta: "×1,000", to: ans }], ans)
                             };
                         }
                     }
@@ -1516,8 +1593,8 @@
                 if (cat === "rounding") {
                     const patterns = ["nearest_neighbor", "halfway_rule"];
                     const pat = forcedPattern || pick(patterns);
-                    if (level === "basics") {
-                        const base = randInt(2, 9) * 10;
+                    if (level === "p1") {
+                        const base = randInt(1, 8) * 10;
                         const unit = pat === "halfway_rule" ? pick([1, 4, 5, 6, 9]) : pick([2, 3, 7, 8]);
                         const n = base + unit;
                         const ans = unit >= 5 ? base + 10 : base;
@@ -1527,11 +1604,41 @@
                             prompt: `Round ${n} to the nearest 10`,
                             spoken: `Round ${n} to the nearest 10`,
                             answer: ans,
-                            hint: `Halfway between ${base} and ${base + 10} is ${base + 5}. Ones digit ${unit} is ${unit >= 5 ? "5 or more (round up)" : "under 5 (stay at " + base + ")"}.`,
+                            hint: `Halfway between ${base} and ${base + 10} is ${base + 5}.`,
                             steps: [`Neighbors: ${base} and ${base + 10}`, `Halfway: ${base + 5}`, `Nearest 10: ${ans}`],
                             visualSvg: svgJumpLine(base, [{ delta: `+${unit}`, to: n }, { delta: `+${10 - unit}`, to: base + 10 }], base + 10)
                         };
-                    } else if (level === "mid") {
+                    } else if (level === "p2") {
+                        const base = randInt(12, 85) * 10;
+                        const unit = pat === "halfway_rule" ? pick([1, 4, 5, 6, 9]) : pick([2, 3, 7, 8]);
+                        const n = base + unit;
+                        const ans = unit >= 5 ? base + 10 : base;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: pat === "halfway_rule" ? "Halfway Benchmark (5+)" : "Nearest-Neighbor Line",
+                            prompt: `Round ${n} to the nearest 10`,
+                            spoken: `Round ${n} to the nearest 10`,
+                            answer: ans,
+                            hint: `Look at the ones digit (${unit}). ${unit >= 5 ? "5 or more rounds up." : "Under 5 rounds down."}`,
+                            steps: [`Neighbors: ${base} and ${base + 10}`, `Halfway: ${base + 5}`, `Nearest 10: ${ans}`],
+                            visualSvg: svgJumpLine(base, [{ delta: `+${unit}`, to: n }, { delta: `+${10 - unit}`, to: base + 10 }], base + 10)
+                        };
+                    } else if (level === "p3") {
+                        const base = randInt(12, 85) * 100;
+                        const rem = pick([24, 38, 50, 62, 79]);
+                        const n = base + rem;
+                        const ans = rem >= 50 ? base + 100 : base;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Nearest-Neighbor Line",
+                            prompt: `Round ${n.toLocaleString()} to the nearest 100`,
+                            spoken: `Round ${n} to the nearest 100`,
+                            answer: ans,
+                            hint: `Halfway between ${base.toLocaleString()} and ${(base + 100).toLocaleString()} is ${(base + 50).toLocaleString()}.`,
+                            steps: [`Neighbors: ${base} and ${base + 100}`, `Halfway: ${base + 50}`, `Nearest 100: ${ans}`],
+                            visualSvg: svgJumpLine(base, [{ delta: `+${rem}`, to: n }, { delta: `+${100 - rem}`, to: base + 100 }], base + 100)
+                        };
+                    } else if (level === "p4") {
                         if (pat === "halfway_rule") {
                             const base = randInt(1, 8) * 1000;
                             const rem = pick([180, 420, 500, 640, 830]);
@@ -1548,40 +1655,6 @@
                                 visualSvg: svgJumpLine(base, [{ delta: `+${rem}`, to: n }, { delta: `+${1000 - rem}`, to: base + 1000 }], base + 1000)
                             };
                         }
-                        const base = randInt(2, 8) * 100;
-                        const rem = pick([24, 38, 50, 62, 79]);
-                        const n = base + rem;
-                        const ans = rem >= 50 ? base + 100 : base;
-                        return {
-                            category: cat, level, pattern: pat,
-                            methodName: "Nearest-Neighbor Line",
-                            prompt: `Round ${n} to the nearest 100`,
-                            spoken: `Round ${n} to the nearest 100`,
-                            answer: ans,
-                            hint: `Halfway between ${base} and ${base + 100} is ${base + 50}.`,
-                            steps: [`Neighbors: ${base} and ${base + 100}`, `Halfway: ${base + 50}`, `Nearest 100: ${ans}`],
-                            visualSvg: svgJumpLine(base, [{ delta: `+${rem}`, to: n }, { delta: `+${100 - rem}`, to: base + 100 }], base + 100)
-                        };
-                    } else {
-                        if (pat === "halfway_rule") {
-                            const w = randInt(2, 9);
-                            const t = randInt(1, 8);
-                            const h = pick([2, 4, 5, 7, 8]);
-                            const n = Number((w + t * 0.1 + h * 0.01).toFixed(2));
-                            const lo = Number((w + t * 0.1).toFixed(1));
-                            const hi = Number((lo + 0.1).toFixed(1));
-                            const ans = h >= 5 ? hi : lo;
-                            return {
-                                category: cat, level, pattern: pat,
-                                methodName: "Target Place & Peek Right",
-                                prompt: `Round ${n} to the nearest tenth`,
-                                spoken: `Round ${n} to the nearest tenth`,
-                                answer: ans,
-                                hint: `Tenths digit is ${t}; peek right at hundredths (${h}). ${h >= 5 ? "5 or more rounds up" : "Under 5 stays at " + lo}.`,
-                                steps: [`Neighbors: ${lo} and ${hi}`, `Hundredths digit: ${h}`, `Nearest tenth: ${ans}`],
-                                visualSvg: svgJumpLine(lo, [{ delta: `+0.0${h}`, to: n }, { delta: `+0.0${10 - h}`, to: hi }], hi)
-                            };
-                        }
                         const w = randInt(3, 14);
                         const t = pick([2, 3, 5, 6, 8]);
                         const n = Number(`${w}.${t}`);
@@ -1596,16 +1669,50 @@
                             steps: [`Between ${w} and ${w + 1}`, `Halfway is ${w}.5`, `Nearest whole: ${ans}`],
                             visualSvg: svgJumpLine(w, [{ delta: `+0.${t}`, to: n }, { delta: `+0.${10 - t}`, to: w + 1 }], w + 1)
                         };
+                    } else if (level === "p5") {
+                        const w = randInt(2, 9), t = randInt(1, 8), h = pick([2, 4, 5, 7, 8]);
+                        const n = Number((w + t * 0.1 + h * 0.01).toFixed(2));
+                        const lo = Number((w + t * 0.1).toFixed(1));
+                        const hi = Number((lo + 0.1).toFixed(1));
+                        const ans = h >= 5 ? hi : lo;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Target Place & Peek Right",
+                            prompt: `Round ${n} to the nearest tenth`,
+                            spoken: `Round ${n} to the nearest tenth`,
+                            answer: ans,
+                            hint: `Tenths digit is ${t}; peek right at hundredths (${h}).`,
+                            steps: [`Neighbors: ${lo} and ${hi}`, `Hundredths digit: ${h}`, `Nearest tenth: ${ans}`],
+                            visualSvg: svgJumpLine(lo, [{ delta: `+0.0${h}`, to: n }, { delta: `+0.0${10 - h}`, to: hi }], hi)
+                        };
+                    } else {
+                        const w = randInt(1, 7), t = randInt(1, 8), h = randInt(1, 8), th = pick([2, 4, 5, 7, 9]);
+                        const n = Number((w + t * 0.1 + h * 0.01 + th * 0.001).toFixed(3));
+                        const lo = Number((w + t * 0.1 + h * 0.01).toFixed(2));
+                        const hi = Number((lo + 0.01).toFixed(2));
+                        const ans = th >= 5 ? hi : lo;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Target Place & Peek Right",
+                            prompt: `Round ${n} to the nearest hundredth`,
+                            spoken: `Round ${n} to the nearest hundredth`,
+                            answer: ans,
+                            hint: `Hundredths digit is ${h}; peek right at thousandths (${th}).`,
+                            steps: [`Neighbors: ${lo} and ${hi}`, `Thousandths digit: ${th}`, `Nearest hundredth: ${ans}`],
+                            visualSvg: svgJumpLine(lo, [{ delta: `+0.00${th}`, to: n }, { delta: `+0.00${10 - th}`, to: hi }], hi)
+                        };
                     }
                 }
 
                 if (cat === "addition") {
                     const patterns = ["make_ten", "partial_sums", "jump_line"];
                     const pat = forcedPattern || pick(patterns);
-                    if (level === "basics") {
-                        const a = randInt(2, 6) * 10 + pick([7, 8, 9]);
+                    if (level === "p1" || level === "p2") {
+                        const a = level === "p1"
+                            ? randInt(1, 5) * 10 + pick([7, 8, 9])
+                            : randInt(12, 48) * 10 + pick([6, 7, 8, 9]);
                         const need = 10 - (a % 10);
-                        const b = need + randInt(4, 15);
+                        const b = need + (level === "p1" ? randInt(3, 14) : randInt(15, 65));
                         const ans = a + b;
                         return {
                             category: cat, level, pattern: pat,
@@ -1617,15 +1724,15 @@
                             steps: [`${a} + ${need} = ${a + need}`, `${a + need} + ${b - need} = ${ans}`],
                             visualSvg: svgJumpLine(a, [{ delta: need, to: a + need }, { delta: b - need, to: ans }], ans)
                         };
-                    } else if (level === "mid") {
-                        const a = randInt(12, 48) * 10 + pick([6, 7, 8, 9]);
+                    } else if (level === "p3") {
+                        const a = randInt(12, 45) * 100 + randInt(2, 8) * 10 + pick([6, 7, 8, 9]);
                         const need = 10 - (a % 10);
-                        const b = need + randInt(15, 65);
+                        const b = need + randInt(120, 480);
                         const ans = a + b;
                         return {
                             category: cat, level, pattern: pat,
                             methodName: "Number Line / Jump-Line",
-                            prompt: `${a} + ${b} = ?`,
+                            prompt: `${a.toLocaleString()} + ${b} = ?`,
                             spoken: `${a} plus ${b} equals what?`,
                             answer: ans,
                             hint: `Reach ${a + need} first by adding ${need}, then add ${b - need}.`,
@@ -1633,19 +1740,20 @@
                             visualSvg: svgJumpLine(a, [{ delta: need, to: a + need }, { delta: b - need, to: ans }], ans)
                         };
                     } else {
-                        const a = Number((randInt(12, 45) / 10).toFixed(1));
-                        const b = Number((randInt(14, 38) / 10).toFixed(1));
-                        const ans = Number((a + b).toFixed(1));
-                        const toWhole = Number((Math.ceil(a) - a).toFixed(1)) || 1;
-                        const midVal = Number((a + toWhole).toFixed(1));
-                        const rem = Number((b - toWhole).toFixed(1));
+                        const scale = level === "p4" ? 10 : 100;
+                        const a = Number((randInt(12 * (scale / 10), 45 * (scale / 10)) / scale).toFixed(scale === 10 ? 1 : 2));
+                        const b = Number((randInt(14 * (scale / 10), 38 * (scale / 10)) / scale).toFixed(scale === 10 ? 1 : 2));
+                        const ans = Number((a + b).toFixed(scale === 10 ? 1 : 2));
+                        const toWhole = Number((Math.ceil(a) - a).toFixed(scale === 10 ? 1 : 2)) || 1;
+                        const midVal = Number((a + toWhole).toFixed(scale === 10 ? 1 : 2));
+                        const rem = Number((b - toWhole).toFixed(scale === 10 ? 1 : 2));
                         return {
                             category: cat, level, pattern: pat,
                             methodName: "Decimal Jump-Line",
                             prompt: `${a} + ${b} = ?`,
                             spoken: `${a} plus ${b} equals what?`,
                             answer: ans,
-                            hint: `Add the whole parts and tenths separately, or hop to the next whole number.`,
+                            hint: `Add the whole parts and decimal parts separately, or hop to ${midVal} first.`,
                             steps: [`${a} + ${toWhole} = ${midVal}`, `${midVal} + ${rem} = ${ans}`],
                             visualSvg: svgJumpLine(a, [{ delta: toWhole, to: midVal }, { delta: rem, to: ans }], ans)
                         };
@@ -1655,8 +1763,8 @@
                 if (cat === "subtraction") {
                     const patterns = ["counting_up", "constant_diff", "bar_model"];
                     const pat = forcedPattern || pick(patterns);
-                    if (level === "basics") {
-                        const b = randInt(2, 6) * 10 + pick([6, 7, 8, 9]);
+                    if (level === "p1") {
+                        const b = randInt(1, 5) * 10 + pick([6, 7, 8, 9]);
                         const toTen = 10 - (b % 10);
                         const extra = randInt(4, 14);
                         const a = b + toTen + extra;
@@ -1673,27 +1781,28 @@
                                 ? svgBarModel(`Whole: ${a}`, `Known: ${b}`, `Left: ? (${ans})`, b / a)
                                 : svgJumpLine(b, [{ delta: toTen, to: b + toTen }, { delta: extra, to: a }], a)
                         };
-                    } else if (level === "mid") {
-                        const roundTop = pick([200, 300, 400, 500]);
-                        const b = roundTop - randInt(34, 148);
+                    } else if (level === "p2" || level === "p3") {
+                        const roundTop = level === "p2" ? pick([200, 300, 500]) : pick([2000, 3000, 5000]);
+                        const b = roundTop - (level === "p2" ? randInt(34, 148) : randInt(245, 1480));
                         const ans = roundTop - b;
                         return {
                             category: cat, level, pattern: pat,
                             methodName: "Constant Difference",
-                            prompt: `${roundTop} − ${b} = ?`,
+                            prompt: `${roundTop.toLocaleString()} − ${b.toLocaleString()} = ?`,
                             spoken: `${roundTop} minus ${b} equals what?`,
                             answer: ans,
-                            hint: `Subtract 1 from both numbers: ${roundTop - 1} − ${b - 1} avoids borrowing across zeros.`,
+                            hint: `Subtract 1 from both numbers: ${(roundTop - 1).toLocaleString()} − ${(b - 1).toLocaleString()} avoids borrowing across zeros.`,
                             steps: [`Shift both by −1`, `${roundTop - 1} − ${b - 1}`, `Answer = ${ans}`],
                             visualSvg: svgBarModel(`Whole: ${roundTop}`, `Part: ${b}`, `Gap: ${ans}`, b / roundTop)
                         };
                     } else {
-                        const a = Number((randInt(45, 95) / 10).toFixed(1));
-                        const b = Number((randInt(14, 42) / 10).toFixed(1));
-                        const ans = Number((a - b).toFixed(1));
+                        const scale = level === "p4" ? 10 : 100;
+                        const a = Number((randInt(45 * (scale / 10), 95 * (scale / 10)) / scale).toFixed(scale === 10 ? 1 : 2));
+                        const b = Number((randInt(14 * (scale / 10), 42 * (scale / 10)) / scale).toFixed(scale === 10 ? 1 : 2));
+                        const ans = Number((a - b).toFixed(scale === 10 ? 1 : 2));
                         const nextWhole = Math.ceil(b);
-                        const step1 = Number((nextWhole - b).toFixed(1));
-                        const step2 = Number((a - nextWhole).toFixed(1));
+                        const step1 = Number((nextWhole - b).toFixed(scale === 10 ? 1 : 2));
+                        const step2 = Number((a - nextWhole).toFixed(scale === 10 ? 1 : 2));
                         return {
                             category: cat, level, pattern: pat,
                             methodName: "Counting Up with Decimals",
@@ -1710,7 +1819,21 @@
                 if (cat === "multiplication") {
                     const patterns = ["area_model", "double_halve", "anchor_facts"];
                     const pat = forcedPattern || pick(patterns);
-                    if (level === "basics") {
+                    if (level === "p1" || level === "p2") {
+                        const a = level === "p1" ? pick([2, 5, 10]) : pick([3, 4, 6]);
+                        const b = randInt(3, 9);
+                        const ans = a * b;
+                        return {
+                            category: cat, level, pattern: pat,
+                            methodName: "Equal Groups / Arrays",
+                            prompt: `${b} × ${a} = ?`,
+                            spoken: `${b} times ${a} equals what?`,
+                            answer: ans,
+                            hint: `Count ${b} equal groups of ${a}.`,
+                            steps: [`${b} groups of ${a}`, `Skip-count by ${a} (${b} times)`, `Total = ${ans}`],
+                            visualSvg: svgEqualBoxes(b, `${a}`, `${b} × ${a} = ${ans}`)
+                        };
+                    } else if (level === "p3") {
                         const a = pick([6, 7, 8, 9]);
                         const b = pick([4, 6, 7, 8]);
                         const ans = a * b;
@@ -1724,7 +1847,7 @@
                             steps: [`5 × ${b} = ${5 * b}`, `${a - 5} × ${b} = ${(a - 5) * b}`, `${5 * b} + ${(a - 5) * b} = ${ans}`],
                             visualSvg: svgAreaModel(5, a - 5, b, 0)
                         };
-                    } else if (level === "mid") {
+                    } else if (level === "p4") {
                         const t1 = randInt(1, 3) * 10, o1 = randInt(2, 7);
                         const t2 = 10, o2 = randInt(2, 6);
                         const a = t1 + o1, b = t2 + o2;
@@ -1746,7 +1869,7 @@
                     } else {
                         const whole = randInt(2, 6), dec = pick([2, 4, 5, 6]);
                         const a = Number(`${whole}.${dec}`);
-                        const b = pick([4, 5, 6, 8]);
+                        const b = level === "p5" ? pick([4, 5, 6, 8]) : pick([12, 14, 15]);
                         const ans = Number((a * b).toFixed(1));
                         return {
                             category: cat, level, pattern: pat,
@@ -1764,9 +1887,9 @@
                 if (cat === "division") {
                     const patterns = ["chunking", "think_mult", "equal_sharing"];
                     const pat = forcedPattern || pick(patterns);
-                    if (level === "basics") {
-                        const div = pick([3, 4, 5, 6]);
-                        const quot = randInt(6, 12);
+                    if (level === "p1" || level === "p2") {
+                        const div = level === "p1" ? pick([2, 5, 10]) : pick([3, 4, 6]);
+                        const quot = randInt(3, 9);
                         const total = div * quot;
                         return {
                             category: cat, level, pattern: pat,
@@ -1774,14 +1897,15 @@
                             prompt: `${total} ÷ ${div} = ?`,
                             spoken: `${total} divided by ${div} equals what?`,
                             answer: quot,
-                            hint: `Share ${total} equally into ${div} boxes: put 5 in each first, then the rest.`,
-                            steps: [`Put 5 in each box = ${div * 5}`, `Remaining = ${total - div * 5} (${quot - 5} more each)`, `Each box gets ${quot}`],
+                            hint: `Share ${total} equally into ${div} boxes.`,
+                            steps: [`${div} × ? = ${total}`, `${div} × ${quot} = ${total}`, `Each box gets ${quot}`],
                             visualSvg: svgEqualBoxes(div, `${quot}`, `Total: ${total}`)
                         };
-                    } else if (level === "mid") {
+                    } else if (level === "p3" || level === "p4") {
                         const div = pick([4, 6, 7, 8]);
                         const extra = randInt(3, 9);
-                        const quot = 10 + extra;
+                        const tens = level === "p3" ? 10 : 20;
+                        const quot = tens + extra;
                         const total = div * quot;
                         return {
                             category: cat, level, pattern: pat,
@@ -1789,12 +1913,12 @@
                             prompt: `${total} ÷ ${div} = ?`,
                             spoken: `${total} divided by ${div} equals what?`,
                             answer: quot,
-                            hint: `Pull out 10 groups of ${div} (${div * 10}), then see how many groups remain.`,
-                            steps: [`10 × ${div} = ${div * 10} (left: ${total - div * 10})`, `${extra} × ${div} = ${extra * div} (left: 0)`, `10 + ${extra} = ${quot}`],
-                            visualSvg: svgBarModel(`Total: ${total}`, `10 × ${div} = ${div * 10}`, `${extra} × ${div} = ${extra * div}`, 0.62)
+                            hint: `Pull out ${tens} groups of ${div} (${div * tens}), then see how many groups remain.`,
+                            steps: [`${tens} × ${div} = ${div * tens} (left: ${total - div * tens})`, `${extra} × ${div} = ${extra * div} (left: 0)`, `${tens} + ${extra} = ${quot}`],
+                            visualSvg: svgBarModel(`Total: ${total}`, `${tens} × ${div} = ${div * tens}`, `${extra} × ${div} = ${extra * div}`, 0.65)
                         };
                     } else {
-                        const div = pick([4, 5, 6, 8]);
+                        const div = level === "p5" ? pick([4, 5, 6, 8]) : pick([6, 8, 12]);
                         const quot = Number((randInt(14, 36) / 10).toFixed(1));
                         const total = Number((div * quot).toFixed(1));
                         return {
@@ -1810,29 +1934,83 @@
                     }
                 }
 
-                // decimals_fractions
+                // decimals_fractions (Singapore MOE P1-P6)
                 const patterns = ["frac_to_dec", "frac_of_set", "p6_percent_ratio"];
                 const pat = forcedPattern || pick(patterns);
-                if (level === "basics") {
-                    const pairs = [
-                        { frac: "1/2", dec: 0.5, parts: 2, shaded: 1 },
-                        { frac: "1/4", dec: 0.25, parts: 4, shaded: 1 },
-                        { frac: "3/4", dec: 0.75, parts: 4, shaded: 3 },
-                        { frac: "3/10", dec: 0.3, parts: 10, shaded: 3 },
-                        { frac: "7/10", dec: 0.7, parts: 10, shaded: 7 }
-                    ];
-                    const item = pick(pairs);
+                if (level === "p1") {
+                    const whole = pick([6, 8, 10, 12, 16]);
+                    const isHalf = Math.random() < 0.5 || whole % 4 !== 0;
+                    const den = isHalf ? 2 : 4;
+                    const ans = whole / den;
                     return {
                         category: "decimals_fractions", level, pattern: pat,
-                        methodName: "Fraction Strip to Decimal",
-                        prompt: `Write ${item.frac} as a decimal`,
-                        spoken: `Write ${item.frac.replace("/", " over ")} as a decimal`,
-                        answer: item.dec,
-                        hint: `Think of $${item.dec.toFixed(2)} out of $1.00.`,
-                        steps: [`${item.shaded} out of ${item.parts} equal parts`, `Decimal = ${item.dec}`],
-                        visualSvg: svgFractionBar(item.parts, item.shaded, `${item.frac} = ${item.dec}`)
+                        methodName: "Halves & Quarters",
+                        prompt: `Find 1/${den} of ${whole}`,
+                        spoken: `Find 1 over ${den} of ${whole}`,
+                        answer: ans,
+                        hint: `Split ${whole} into ${den} equal groups.`,
+                        steps: [`${whole} ÷ ${den} = ${ans}`, `1/${den} of ${whole} = ${ans}`],
+                        visualSvg: svgEqualBoxes(den, `${ans}`, `${whole} split into ${den} equal parts`)
                     };
-                } else if (level === "mid") {
+                } else if (level === "p2") {
+                    const den = pick([4, 5, 6, 8]);
+                    const a = randInt(1, Math.floor(den / 2));
+                    const b = randInt(1, den - a);
+                    const isAdd = Math.random() < 0.5;
+                    const numAns = isAdd ? a + b : (a + b) - a;
+                    const prompt = isAdd ? `${a}/${den} + ${b}/${den} = ?` : `${a + b}/${den} − ${a}/${den} = ?`;
+                    const g = gcd(numAns, den);
+                    const ansStr = `${numAns / g}/${den / g}`;
+                    return {
+                        category: "decimals_fractions", level, pattern: pat,
+                        methodName: "Like Fractions (+ / −)",
+                        prompt,
+                        spoken: prompt.replace(/\//g, " over "),
+                        answer: ansStr,
+                        hint: `Keep the denominator ${den} and ${isAdd ? "add" : "subtract"} the numerators.`,
+                        steps: [`${isAdd ? `${a} + ${b}` : `${a + b} − ${a}`} = ${numAns} parts out of ${den}`, g > 1 ? `Simplify ${numAns}/${den} = ${ansStr}` : `Result = ${ansStr}`],
+                        visualSvg: svgFractionBar(den, numAns, `${numAns}/${den}${g > 1 ? " = " + ansStr : ""}`)
+                    };
+                } else if (level === "p3") {
+                    const presets = [
+                        { a: "1/2", b: "1/4", ans: "3/4", den: 4, num: 3, op: "+" },
+                        { a: "2/3", b: "1/6", ans: "5/6", den: 6, num: 5, op: "+" },
+                        { a: "3/4", b: "1/8", ans: "7/8", den: 8, num: 7, op: "+" },
+                        { a: "5/6", b: "1/3", ans: "1/2", den: 6, num: 3, op: "−" },
+                        { a: "3/4", b: "1/2", ans: "1/4", den: 4, num: 1, op: "−" }
+                    ];
+                    const item = pick(presets);
+                    return {
+                        category: "decimals_fractions", level, pattern: pat,
+                        methodName: "Related Denominators (+ / −)",
+                        prompt: `${item.a} ${item.op} ${item.b} = ?`,
+                        spoken: `${item.a.replace("/", " over ")} ${item.op === "+" ? "plus" : "minus"} ${item.b.replace("/", " over ")} equals what?`,
+                        answer: item.ans,
+                        hint: `Convert to the common denominator ${item.den} first.`,
+                        steps: [`Make denominators both ${item.den}`, `${item.op === "+" ? "Add" : "Subtract"} numerators`, `Answer = ${item.ans}`],
+                        visualSvg: svgFractionBar(item.den, item.num, `${item.a} ${item.op} ${item.b} = ${item.ans}`)
+                    };
+                } else if (level === "p4") {
+                    if (pat === "frac_to_dec") {
+                        const pairs = [
+                            { frac: "1/2", dec: 0.5, parts: 2, shaded: 1 },
+                            { frac: "1/4", dec: 0.25, parts: 4, shaded: 1 },
+                            { frac: "3/4", dec: 0.75, parts: 4, shaded: 3 },
+                            { frac: "3/5", dec: 0.6, parts: 5, shaded: 3 },
+                            { frac: "7/10", dec: 0.7, parts: 10, shaded: 7 }
+                        ];
+                        const item = pick(pairs);
+                        return {
+                            category: "decimals_fractions", level, pattern: pat,
+                            methodName: "Fraction Strip to Decimal",
+                            prompt: `Write ${item.frac} as a decimal`,
+                            spoken: `Write ${item.frac.replace("/", " over ")} as a decimal`,
+                            answer: item.dec,
+                            hint: `Think of $${item.dec.toFixed(2)} out of $1.00.`,
+                            steps: [`${item.shaded} out of ${item.parts} equal parts`, `Decimal = ${item.dec}`],
+                            visualSvg: svgFractionBar(item.parts, item.shaded, `${item.frac} = ${item.dec}`)
+                        };
+                    }
                     const den = pick([3, 4, 5]);
                     const num = randInt(1, den - 1);
                     const groupSize = randInt(4, 9);
@@ -1847,6 +2025,26 @@
                         hint: `Split ${total} into ${den} equal groups, then take ${num} group(s).`,
                         steps: [`1/${den} of ${total} = ${total} ÷ ${den} = ${groupSize}`, `${num}/${den} = ${num} × ${groupSize} = ${ans}`],
                         visualSvg: svgEqualBoxes(den, `${groupSize}`, `${total} split into ${den} groups`)
+                    };
+                } else if (level === "p5") {
+                    // P5 Singapore MOE: Fraction Multiplication & Division
+                    const presets = [
+                        { prompt: "2/3 × 3/4 = ?", ans: "1/2", hint: "Multiply numerators (2×3) and denominators (3×4), then simplify.", steps: ["(2 × 3) / (3 × 4) = 6/12", "Simplify: 6/12 = 1/2"], svg: svgFractionBar(2, 1, "2/3 × 3/4 = 1/2") },
+                        { prompt: "3/5 × 15 = ?", ans: 9, hint: "Find 1/5 of 15 (= 3), then multiply by 3.", steps: ["15 ÷ 5 = 3", "3 × 3 = 9"], svg: svgEqualBoxes(5, "3", "3/5 of 15 = 9") },
+                        { prompt: "3/4 ÷ 3 = ?", ans: "1/4", hint: "Sharing 3 quarters among 3 gives 1 quarter each.", steps: ["3 quarters ÷ 3 = 1 quarter", "3/4 × 1/3 = 1/4"], svg: svgFractionBar(4, 1, "3/4 ÷ 3 = 1/4") },
+                        { prompt: "4 ÷ 1/2 = ?", ans: 8, hint: "How many halves fit inside 4 wholes?", steps: ["1 whole has 2 halves", "4 wholes have 4 × 2 = 8 halves"], svg: svgEqualBoxes(4, "2 halves", "4 ÷ 1/2 = 8") },
+                        { prompt: "2/3 ÷ 1/6 = ?", ans: 4, hint: "Convert 2/3 to 4/6, then ask how many 1/6 fit into 4/6.", steps: ["2/3 = 4/6", "4/6 ÷ 1/6 = 4"], svg: svgFractionBar(6, 4, "2/3 = 4/6 → 4 sixths") }
+                    ];
+                    const item = pick(presets);
+                    return {
+                        category: "decimals_fractions", level, pattern: pat,
+                        methodName: "P5 Fractions (× and ÷)",
+                        prompt: item.prompt,
+                        spoken: item.prompt.replace(/\//g, " over "),
+                        answer: item.ans,
+                        hint: item.hint,
+                        steps: item.steps,
+                        visualSvg: item.svg
                     };
                 } else {
                     // P6: Percentage / Ratio bar bridge
@@ -1886,6 +2084,8 @@
                5. INTERACTIVE LEARNING VISUAL RENDERER
             ========================================================= */
             function getLearningDemo(cat, methodId, level) {
+                const isLower = level === "p1" || level === "p2";
+                const isMid = level === "p3" || level === "p4";
                 // Returns { title, equation, steps: [], svgHtml, interactiveHtml }
                 if (cat === "places") {
                     if (methodId === "bundle_trade") {
@@ -1921,43 +2121,43 @@
                         };
                     }
                     if (methodId === "expanded_cards") {
-                        const num = level === "basics" ? 345 : level === "mid" ? 4208 : 63.45;
-                        const steps = level === "basics"
+                        const num = isLower ? 345 : isMid ? 4208 : 63.45;
+                        const steps = isLower
                             ? ["3 hundreds = 300", "4 tens = 40", "5 ones = 5 → 345"]
-                            : level === "mid"
+                            : isMid
                                 ? ["4 thousands = 4,000", "2 hundreds = 200", "0 tens + 8 ones = 8 → 4,208"]
                                 : ["6 tens + 3 ones = 63", "4 tenths = 0.4", "5 hundredths = 0.05 → 63.45"];
-                        const svg = level === "basics"
+                        const svg = isLower
                             ? svgBarModel("345", "300 + 40", "5", 0.78)
-                            : level === "mid"
+                            : isMid
                                 ? svgBarModel("4,208", "4,000 + 200", "8", 0.8)
                                 : svgBarModel("63.45", "60 + 3", "0.4 + 0.05", 0.65);
                         return { equation: `${num}`, steps, svgHtml: svg };
                     }
                     if (methodId === "shift_hops") {
-                        const eq = level === "basics" ? "35 × 10 = 350" : level === "mid" ? "4,200 ÷ 10 = 420" : "3.45 × 100 = 345";
-                        const steps = level === "basics"
+                        const eq = isLower ? "35 × 10 = 350" : isMid ? "4,200 ÷ 10 = 420" : "3.45 × 100 = 345";
+                        const steps = isLower
                             ? ["Start at 35", "Hop 1 place left (×10)", "350"]
-                            : level === "mid"
+                            : isMid
                                 ? ["Start at 4,200", "Hop 1 place right (÷10)", "420"]
                                 : ["Start at 3.45", "×10 → 34.5", "×100 → 345"];
-                        const svg = level === "basics"
+                        const svg = isLower
                             ? svgJumpLine(35, [{ delta: "×10", to: 350 }], 350)
-                            : level === "mid"
+                            : isMid
                                 ? svgJumpLine(420, [{ delta: "×10", to: 4200 }], 4200)
                                 : svgJumpLine(3.45, [{ delta: "×10", to: 34.5 }, { delta: "×10", to: 345 }], 345);
                         return { equation: eq, steps, svgHtml: svg };
                     }
                     if (methodId === "decimal_anchor") {
-                        const eq = level === "basics" ? "12.3 = 10 + 2 + 0.3" : level === "mid" ? "12.34 = 12 + 0.3 + 0.04" : "8.075 = 8 + 0.07 + 0.005";
+                        const eq = isLower ? "12.3 = 10 + 2 + 0.3" : isMid ? "12.34 = 12 + 0.3 + 0.04" : "8.075 = 8 + 0.07 + 0.005";
                         const steps = ["Anchor on the Ones spot", "Left of dot: tens, hundreds", "Right of dot: tenths, hundredths"];
                         const svg = svgBarModel(eq.split("=")[0].trim(), "Whole part (left)", "Decimal part (right)", 0.55);
                         return { equation: eq, steps, svgHtml: svg };
                     }
                     // number_zoom
-                    const start = level === "basics" ? 2 : level === "mid" ? 2.4 : 0.7;
-                    const target = level === "basics" ? 2.7 : level === "mid" ? 2.46 : 0.78;
-                    const end = level === "basics" ? 3 : level === "mid" ? 2.5 : 0.8;
+                    const start = isLower ? 2 : isMid ? 2.4 : 0.7;
+                    const target = isLower ? 2.7 : isMid ? 2.46 : 0.78;
+                    const end = isLower ? 3 : isMid ? 2.5 : 0.8;
                     return {
                         equation: `${start} → ${target} → ${end}`,
                         steps: [`Start at ${start}`, `Step forward to ${target}`, `Next landmark is ${end}`],
@@ -1967,10 +2167,10 @@
 
                 if (cat === "rounding") {
                     if (methodId === "nearest_neighbor") {
-                        const n = level === "basics" ? 68 : level === "mid" ? 648 : 4.73;
-                        const lo = level === "basics" ? 60 : level === "mid" ? 600 : 4.7;
-                        const hi = level === "basics" ? 70 : level === "mid" ? 700 : 4.8;
-                        const ans = level === "basics" ? 70 : level === "mid" ? 600 : 4.7;
+                        const n = isLower ? 68 : isMid ? 648 : 4.73;
+                        const lo = isLower ? 60 : isMid ? 600 : 4.7;
+                        const hi = isLower ? 70 : isMid ? 700 : 4.8;
+                        const ans = isLower ? 70 : isMid ? 600 : 4.7;
                         return {
                             equation: `Round ${n} → ${ans}`,
                             steps: [`Low neighbor: ${lo}`, `High neighbor: ${hi}`, `Closer to ${ans}`],
@@ -1978,9 +2178,9 @@
                         };
                     }
                     if (methodId === "halfway_rule") {
-                        const n = level === "basics" ? 45 : level === "mid" ? 350 : 6.85;
-                        const lo = level === "basics" ? 40 : level === "mid" ? 300 : 6.8;
-                        const hi = level === "basics" ? 50 : level === "mid" ? 400 : 6.9;
+                        const n = isLower ? 45 : isMid ? 350 : 6.85;
+                        const lo = isLower ? 40 : isMid ? 300 : 6.8;
+                        const hi = isLower ? 50 : isMid ? 400 : 6.9;
                         return {
                             equation: `Round ${n} → ${hi} (Halfway rounds up)`,
                             steps: [`${n} sits right on the halfway mark between ${lo} and ${hi}`, `Digit is 5 → round up`, `Result: ${hi}`],
@@ -1988,29 +2188,29 @@
                         };
                     }
                     if (methodId === "place_target") {
-                        const eq = level === "basics" ? "73 → 70 (nearest 10)" : level === "mid" ? "2,684 → 2,700 (nearest 100)" : "12.37 → 12.4 (nearest tenth)";
-                        const steps = level === "basics"
+                        const eq = isLower ? "73 → 70 (nearest 10)" : isMid ? "2,684 → 2,700 (nearest 100)" : "12.37 → 12.4 (nearest tenth)";
+                        const steps = isLower
                             ? ["Target tens digit: 7", "Peek right at ones: 3 (< 5)", "Keep 7, zero out ones → 70"]
-                            : level === "mid"
+                            : isMid
                                 ? ["Target hundreds digit: 6", "Peek right at tens: 8 (≥ 5)", "Round 6 up to 7 → 2,700"]
                                 : ["Target tenths digit: 3", "Peek right at hundredths: 7 (≥ 5)", "Round 3 up to 4 → 12.4"];
-                        const svg = level === "basics"
+                        const svg = isLower
                             ? svgBarModel("73 → 70", "Target: 7 tens", "Peek: 3 (< 5)", 0.7)
-                            : level === "mid"
+                            : isMid
                                 ? svgBarModel("2,684 → 2,700", "2,000 + 600 → 700", "Peek: 8 (≥ 5)", 0.72)
                                 : svgBarModel("12.37 → 12.4", "12 + 0.3 → 0.4", "Peek: 7 (≥ 5)", 0.68);
                         return { equation: eq, steps, svgHtml: svg };
                     }
                     // round_estimate
-                    const eq = level === "basics" ? "29 + 42 ≈ 30 + 40 = 70" : level === "mid" ? "392 + 215 ≈ 400 + 200 = 600" : "4.9 × 6.1 ≈ 5 × 6 = 30";
-                    const steps = level === "basics"
+                    const eq = isLower ? "29 + 42 ≈ 30 + 40 = 70" : isMid ? "392 + 215 ≈ 400 + 200 = 600" : "4.9 × 6.1 ≈ 5 × 6 = 30";
+                    const steps = isLower
                         ? ["Round 29 → 30 and 42 → 40", "Add friendly tens: 30 + 40 = 70", "Exact sum is 71 (close!)"]
-                        : level === "mid"
+                        : isMid
                             ? ["Round 392 → 400 and 215 → 200", "Add friendly hundreds: 400 + 200 = 600", "Exact sum is 607 (close!)"]
                             : ["Round 4.9 → 5 and 6.1 → 6", "Multiply whole numbers: 5 × 6 = 30", "Exact product is 29.89 (close!)"];
-                    const svg = level === "basics"
+                    const svg = isLower
                         ? svgBarModel("Estimate ≈ 70", "29 → 30", "42 → 40", 0.43)
-                        : level === "mid"
+                        : isMid
                             ? svgBarModel("Estimate ≈ 600", "392 → 400", "215 → 200", 0.67)
                             : svgAreaModel(5, 0, 6, 0);
                     return { equation: eq, steps, svgHtml: svg };
@@ -2018,9 +2218,9 @@
 
                 if (cat === "addition") {
                     if (methodId === "make_ten") {
-                        const a = level === "basics" ? 48 : level === "mid" ? 148 : 3.8;
-                        const add1 = level === "basics" ? 2 : level === "mid" ? 2 : 0.2;
-                        const add2 = level === "basics" ? 25 : level === "mid" ? 35 : 1.5;
+                        const a = isLower ? 48 : isMid ? 148 : 3.8;
+                        const add1 = isLower ? 2 : isMid ? 2 : 0.2;
+                        const add2 = isLower ? 25 : isMid ? 35 : 1.5;
                         const mid = Number((a + add1).toFixed(1));
                         const end = Number((mid + add2).toFixed(1));
                         return {
@@ -2030,10 +2230,10 @@
                         };
                     }
                     if (methodId === "partial_sums") {
-                        const eq = level === "basics" ? "64 + 39 = 103" : level === "mid" ? "240 + 135 = 375" : "4.6 + 2.8 = 7.4";
-                        const steps = level === "basics"
+                        const eq = isLower ? "64 + 39 = 103" : isMid ? "240 + 135 = 375" : "4.6 + 2.8 = 7.4";
+                        const steps = isLower
                             ? ["Tens: 60 + 30 = 90", "Ones: 4 + 9 = 13", "Combine: 90 + 13 = 103"]
-                            : level === "mid"
+                            : isMid
                                 ? ["Hundreds: 200 + 100 = 300", "Tens & ones: 40 + 35 = 75", "Combine: 300 + 75 = 375"]
                                 : ["Wholes: 4 + 2 = 6", "Tenths: 0.6 + 0.8 = 1.4", "Combine: 6 + 1.4 = 7.4"];
                         return {
@@ -2117,14 +2317,14 @@
 
                 if (cat === "multiplication") {
                     if (methodId === "area_model") {
-                        if (level === "basics") {
+                        if (isLower) {
                             return {
                                 equation: "14 × 6 = 84",
                                 steps: ["Split 14 = 10 + 4", "2 boxes: 10 × 6 = 60, 4 × 6 = 24", "60 + 24 = 84"],
                                 svgHtml: svgAreaModel(10, 4, 6, 0)
                             };
                         }
-                        if (level === "mid") {
+                        if (isMid) {
                             return {
                                 equation: "24 × 13 = 312",
                                 steps: ["Split 24 = 20 + 4 and 13 = 10 + 3", "4 boxes: 200, 60, 40, 12", "200 + 60 + 40 + 12 = 312"],
@@ -2138,14 +2338,14 @@
                         };
                     }
                     if (methodId === "double_halve") {
-                        if (level === "basics") {
+                        if (isLower) {
                             return {
                                 equation: "4 × 15 = 60",
                                 steps: ["Halve 4 → 2, Double 15 → 30", "2 × 30 = 60", "Same total, friendlier numbers"],
                                 svgHtml: svgBarModel("60", "4 × 15", "2 × 30 = 60", 0.5)
                             };
                         }
-                        if (level === "mid") {
+                        if (isMid) {
                             return {
                                 equation: "16 × 25 = 400",
                                 steps: ["Halve 16 → 8, Double 25 → 50", "Halve 8 → 4, Double 50 → 100", "4 × 100 = 400"],
@@ -2159,14 +2359,14 @@
                         };
                     }
                     if (methodId === "anchor_facts") {
-                        if (level === "basics") {
+                        if (isLower) {
                             return {
                                 equation: "7 × 8 = 56",
                                 steps: ["Anchor: 5 × 8 = 40", "Extra: 2 × 8 = 16", "40 + 16 = 56"],
                                 svgHtml: svgAreaModel(5, 2, 8, 0)
                             };
                         }
-                        if (level === "mid") {
+                        if (isMid) {
                             return {
                                 equation: "19 × 6 = 114",
                                 steps: ["Anchor: 20 × 6 = 120", "Subtract 1 × 6 = 6", "120 − 6 = 114"],
@@ -2180,14 +2380,14 @@
                         };
                     }
                     if (methodId === "intersecting_lines") {
-                        if (level === "basics") {
+                        if (isLower) {
                             return {
                                 equation: "3 × 4 = 12",
                                 steps: ["Draw 3 slanted lines going up-right", "Draw 4 slanted lines crossing down-right", "Count 12 intersection dots"],
                                 svgHtml: svgIntersectingLines(3, 4)
                             };
                         }
-                        if (level === "mid") {
+                        if (isMid) {
                             return {
                                 equation: "12 × 13 = 156",
                                 steps: ["Draw 1 ten + 2 ones (up-right) and 1 ten + 3 ones (down-right)", "Count zones left-to-right: 1 hundred, 5 tens, 6 ones", "Combine: 156"],
@@ -2201,14 +2401,14 @@
                         };
                     }
                     // equal_arrays
-                    if (level === "basics") {
+                    if (isLower) {
                         return {
                             equation: "4 × 6 = 24",
                             steps: ["4 equal groups of 6", "6 + 6 = 12", "12 + 12 = 24"],
                             svgHtml: svgEqualBoxes(4, "6", "4 × 6 = 24")
                         };
                     }
-                    if (level === "mid") {
+                    if (isMid) {
                         return {
                             equation: "5 × 18 = 90",
                             steps: ["5 equal groups of 18", "5 × 10 = 50 and 5 × 8 = 40", "50 + 40 = 90"],
@@ -2660,10 +2860,10 @@
           </div>
 
           <div class="form-field">
-            <label class="form-label">Skill Level</label>
-            <div style="display:flex;gap:6px;">
+            <label class="form-label">Primary Level</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${LEVELS.map(lv => `
-                <button class="pill-btn ${state.quizGenLevel === lv.id ? "active" : ""}" style="flex:1;justify-content:center;" data-qgen-level="${lv.id}" type="button">${lv.label}</button>
+                <button class="pill-btn ${state.quizGenLevel === lv.id ? "active" : ""}" style="flex:1;min-width:44px;justify-content:center;" data-qgen-level="${lv.id}" type="button">${lv.label}</button>
               `).join("")}
             </div>
           </div>
